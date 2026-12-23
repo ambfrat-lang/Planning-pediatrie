@@ -1,5 +1,5 @@
 /**
- * PLANNING PÉDIATRIE — Backend Google Apps Script (bêta 3)
+ * PÉDIATRIE FÉV-AVR 2027 — Backend Google Apps Script
  * À coller dans un projet créé sur script.google.com (ou dans Extensions > Apps Script du Google Sheet).
  * 1) Remplir CLIENT_ID ci-dessous  2) Exécuter setup() une fois  3) Déployer en application web.
  */
@@ -17,7 +17,7 @@ const TZ = 'Europe/Paris';
 const T = { CONFIG: 'Config', INTERNES: 'Internes', SAISIES: 'Saisies', REGLES: 'Regles', ECHANGES: 'Echanges', AFFECT: 'Affectations', PLANNING: 'Planning', COMPTEURS: 'Compteurs', AJUSTER: 'Ajuster', MOTEUR: 'Moteur' };
 const STATUTS = ['souhait', 'dispo', 'eviter', 'pas_garde', 'indispo'];
 const DEFAULT_CONFIG = {
-  titre: 'Planning pédiatrie',
+  titre: 'Pédiatrie fév-avr 2027',
   clientId: '',
   inscriptionLien: 'oui',
   codeInvitation: '',

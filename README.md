@@ -1,4 +1,4 @@
-# Planning pédiatrie
+# Pédiatrie fév-avr 2027
 
 Appli de planning des internes de pédiatrie : disponibilités, semaines de jour, gardes, échanges.
 

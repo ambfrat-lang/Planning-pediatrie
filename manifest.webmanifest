@@ -1,8 +1,8 @@
 {
- "name": "Planning pédiatrie",
- "short_name": "Planning pédiatrie",
- "start_url": "./",
- "scope": "./",
+ "name": "Pédiatrie fév-avr 2027",
+ "short_name": "Péd fév-avr",
+ "start_url": "/Planning-pediatrie/",
+ "scope": "/Planning-pediatrie/",
  "display": "standalone",
  "background_color": "#f6f0ea",
  "theme_color": "#f6f0ea",
@@ -27,6 +27,6 @@
    "purpose": "maskable"
   }
  ],
- "id": "./",
+ "id": "/Planning-pediatrie/",
  "description": "Semaines de jour et gardes"
 }

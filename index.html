@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f0ea">
-<title>Planning pédiatrie</title>
+<title>Pédiatrie fév-avr 2027</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Planning pédiatrie">
+<meta name="apple-mobile-web-app-title" content="Péd fév-avr">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1012,7 +1012,7 @@ const Mock = (() => {
   const RENFORT = () => Object.fromEntries(['2027-02-06', '2027-02-07', '2027-02-12', '2027-02-23', '2027-02-24', '2027-03-05', '2027-03-06', '2027-03-14', '2027-03-18', '2027-03-26', '2027-04-03', '2027-04-09', '2027-04-10', '2027-04-21', '2027-04-25'].map(d => [d, { s: 'souhait' }]));
   function seed() {
     const internes = [{ email: 'admin@demo', nom: 'Admin', role: 'admin', renfort: true, couleur: '#4b5bd6' }];
-    const config = { titre: 'Planning pédiatrie', debut: '2027-02-01', fin: '2027-05-02', dateLimite: '2027-01-15', feries: '2027-03-29, 2027-05-01', poidsNuit: '1', poidsSamedi: '2', poidsDimanche: '2', vendrediJour: 'non', dimancheJour: 'non', semainesOffMin: 'auto', visibilite: 'absences', inscriptionLien: 'oui', codeInvitation: 'demo1234', verrou: 'non', publie: 'non' };
+    const config = { titre: 'Pédiatrie fév-avr 2027', debut: '2027-02-01', fin: '2027-05-02', dateLimite: '2027-01-15', feries: '2027-03-29, 2027-05-01', poidsNuit: '1', poidsSamedi: '2', poidsDimanche: '2', vendrediJour: 'non', dimancheJour: 'non', semainesOffMin: 'auto', visibilite: 'absences', inscriptionLien: 'oui', codeInvitation: 'demo1234', verrou: 'non', publie: 'non' };
     return peupler({ internes, config, saisies: { 'admin@demo': RENFORT() }, notes: {}, maj: {}, aff: null, regles: [], echanges: [] }, 4);
   }
   const MOTEUR_V = 3; // un planning calculé avec une ancienne version du calcul est effacé (les souhaits et règles sont gardés)
@@ -1112,7 +1112,7 @@ function start() {
 function showLogin(msg) {
   $('#app').innerHTML = `<div class="login"><div class="box">
     <img class="logo" src="icon-192.png" alt="">
-    <h1>Planning<br>pédiatrie</h1>
+    <h1>Pédiatrie<br>fév-avr 2027</h1>
     <p class="muted">Inscris-toi ou reconnecte-toi avec ton compte Google.</p>
     ${msg ? `<div class="banner err">${esc(msg)}</div>` : ''}
     <div id="gbtn"><div class="spin" style="margin:6px auto"></div></div>
@@ -1132,7 +1132,7 @@ function showLogin(msg) {
   tryInit();
 }
 function showErreur(msg) {
-  $('#app').innerHTML = `<div class="login"><div class="box"><img class="logo" src="icon-192.png" alt=""><h1>Planning<br>pédiatrie</h1>
+  $('#app').innerHTML = `<div class="login"><div class="box"><img class="logo" src="icon-192.png" alt=""><h1>Pédiatrie<br>fév-avr 2027</h1>
     <div class="banner err">${esc(msg)}</div><button class="btn lg" id="retry">Réessayer</button></div></div>`;
   $('#retry').onclick = boot;
 }
@@ -1166,7 +1166,7 @@ function render() {
   const tabs = (S.me.hors ? [] : [['dispo', S.me.renfort ? 'Mes dispos' : 'Souhaits']]).concat([['planning', 'Planning']]).concat(S.planning ? [['echanges', 'Échanges']] : []).concat(isAdmin ? [['admin', 'Admin']] : []);
   $('#app').innerHTML = `
   <header class="top"><div class="in">
-    <div class="brand"><img class="logo" src="icon-192.png" alt=""><h1><span class="t-long">${esc(S.config.titre || 'Planning')}</span><span class="t-court">Planning</span></h1></div>
+    <div class="brand"><img class="logo" src="icon-192.png" alt=""><h1><span class="t-long">${esc(S.config.titre || 'Planning')}</span><span class="t-court">Péd fév-avr</span></h1></div>
     <div class="me"><span class="chip">${isAdmin ? 'Admin' : 'Interne'}</span>
       <div class="avatar" style="background:${esc(S.me.couleur)}" title="${esc(S.me.email)}">${esc(initials(S.me.nom))}</div>
       <button class="btn ghost sm ico" id="maj" title="Actualiser" aria-label="Actualiser les données et mettre à jour l'appli">↻</button>
@@ -1483,7 +1483,7 @@ function listeHTML(p) {
   return `<div class="card lgc"><div class="row" style="gap:8px;margin-bottom:10px;flex-wrap:wrap"><button class="btn sm" id="prl">Imprimer</button><button class="btn soft sm" id="cpl">Copier pour un tableur</button></div>${listeTable(p)}</div>`;
 }
 function imprimerListe(p) {
-  feuille(`<div class="pr prl"><div class="pr-h"><h1>${esc(S.config.titre || 'Planning pédiatrie')}</h1><div>${dlabel(S.config.debut, true)} → ${dlabel(S.config.fin, true)}</div></div>${listeTable(p)}
+  feuille(`<div class="pr prl"><div class="pr-h"><h1>${esc(S.config.titre || 'Pédiatrie fév-avr 2027')}</h1><div>${dlabel(S.config.debut, true)} → ${dlabel(S.config.fin, true)}</div></div>${listeTable(p)}
     <p class="pr-f">Semaine : 8 h 45 à 18 h, du lundi au vendredi · Nuit : 18 h à 8 h 45, repos de sécurité ensuite · Samedi, dimanche et fériés en 24 h.</p></div>`, false);
 }
 function interneHTML(p, byDate, qui) {
@@ -1970,7 +1970,7 @@ function imprimerSemaine(p, i) {
   const t = p.titulaires[Engine.lundi(w.find(Boolean))];
   const ligneGarde = w.map(d => { const j = d && byDate[d]; return `<td>${j && j.garde ? `<b>${esc(nomDe(j.garde))}</b><br><small>${typeGarde(j)}</small>` : j ? '<b class="pr-vac">NON POURVUE</b>' : ''}</td>`; }).join('');
   feuille(`<div class="pr">
-    <div class="pr-h"><h1>${esc(S.config.titre || 'Planning pédiatrie')}</h1><div>${weekLabel(w, i)}${t ? ` · Interne de semaine : <b>${esc(nomDe(t))}</b>` : ''}</div></div>
+    <div class="pr-h"><h1>${esc(S.config.titre || 'Pédiatrie fév-avr 2027')}</h1><div>${weekLabel(w, i)}${t ? ` · Interne de semaine : <b>${esc(nomDe(t))}</b>` : ''}</div></div>
     <table class="pr-t"><thead><tr><th></th>${w.map((d, k) => `<th class="${k > 4 ? 'we' : ''}">${JOURS_C[k]}<br>${d ? +d.slice(8) + ' ' + MOIS[+d.slice(5, 7) - 1] : ''}</th>`).join('')}</tr></thead><tbody>
     <tr class="pr-g"><th>Garde</th>${ligneGarde}</tr>
     ${S.internes.map(it => `<tr><th><span class="pr-dot" style="background:${esc(it.couleur)}"></span>${esc(it.nom)}</th>${w.map(d => { const j = d && byDate[d]; if (!j) return '<td></td>'; const c = j.codes[it.email];
