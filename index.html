@@ -322,6 +322,33 @@ details summary{cursor:pointer;padding:4px 0}
 .demo{background:#ffe9b8;color:#4a3500;font-size:13.5px}.demo .in{max-width:980px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.demo label{display:flex;align-items:center;gap:6px}
 .demo select{width:auto;padding:6px 8px;min-height:36px;border-radius:9px;border:1px solid #d9b860;background:#fffaf0;font-size:16px}.dnb{display:flex;align-items:center;gap:8px}.dnb button{width:36px;height:36px;border-radius:9px;border:1px solid #d9b860;background:#fffaf0;font-size:19px;line-height:1;cursor:pointer}.dnb button[disabled]{opacity:.4}
 .brushes{flex-wrap:wrap!important;overflow:visible!important}.ihero{margin-top:12px}.lu{margin-top:8px;font-size:13.5px;line-height:1.45}.lu .ok{color:#1e6b43}.lu .ko{color:#a34a12}.t-hors{white-space:nowrap}
+.cpt{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}.cpt th,.cpt td{padding:5px 2px;text-align:center;border-bottom:1px solid var(--line)}.cpt th:first-child{width:31%;text-align:left;font-weight:600;color:var(--muted)}.cpt tr:last-child>*{border-bottom:0}.cpt td{font-weight:700}
+.cpt sup,.pa sup{font-size:.7em;color:#8a6500}
+.pa{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px;background:var(--card)}.pa .c1{width:52px}.pa .c5{width:72px}
+.pa thead{position:sticky;top:var(--toph,62px);z-index:4}.pa thead th,.pa thead td{background:#fffdf9;text-align:center;padding:2px 0;font-size:12.5px;font-weight:700;border-bottom:1px solid var(--line)}.pa thead .pa-c{text-align:right;padding-right:8px;font-weight:600;color:var(--muted)}
+.pa thead .avatar{border:0;width:28px;height:28px;margin:2px auto;cursor:pointer;font-size:11px}.pa thead .avatar.foc{outline:3px solid var(--ink);outline-offset:1px}.pa thead td.hi{background:#fde3e1;color:#b3423c}.pa thead td.lo{background:#e1ebf8;color:#2f63b8}
+#pa-p{border:0;background:none;color:var(--accent);font-weight:600;font-size:12px;cursor:pointer;padding:6px 0}.pa thead .pa-h th{background:#28585f;color:#fff;padding:6px 2px}
+.pa tbody td{height:38px;padding:1px;border-bottom:1px solid #e6e9eb}.pa tr.we td{background:#eceff4}.pa tr.fe td{background:#f7e1e8}.pa tr.l1 td{border-top:2px solid #b9c3c8}.pa tr.vu td{background:#fff3bf}.pa .lm td{font-weight:800;font-size:16px;padding:12px 6px 4px;height:auto}
+.pa-j{font-size:12px;padding-left:5px!important;white-space:nowrap}.pa button.li{width:100%;height:36px;border:0;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;padding:0 1px;white-space:nowrap}.pa button.li.pa-v{background:transparent;color:var(--muted)}.pa button.li.pa-2{white-space:normal;font-size:10px;line-height:1.1}
+.pa-i button{position:relative;width:100%;height:36px;border:0;border-radius:6px;background:transparent;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}.pa-i button i{position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--ink)}.pa-i .st-souhait,.pa-i .st-pas_garde,.pa-i .st-indispo,.pa-l.st-souhait{color:#fff}.pa .flou{opacity:.22}.pa-i button.pb,.pa-l.pb{box-shadow:inset 0 0 0 3px #b3001b}
+.pa-l{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;font-size:10px}
+.pm-h{display:flex;align-items:center;gap:8px}.pm-h>div{flex:1}.pm-e{gap:8px;margin:0 0 8px}.pf{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}.pf button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 12px;font:600 13px inherit;cursor:pointer}.pf button.on{background:var(--ink);color:#fff}
+.pe{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pe-t{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.pe-s{grid-column:1;font-size:12.5px;color:var(--muted);line-height:1.6}.pe>.btn,.pe>.chip{grid-column:2;grid-row:1/3}.pe.ko .pe-t b{color:var(--muted)}.pe-d{color:#b3261e;font-weight:600}.pe-m{color:#8a5a00}
+.tgs{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:2px}.tg-ok{background:#e4e0fa;color:#43359f}.tg-di{background:#dff0e6;color:#1d4d33}.tg-ev{background:#fbecd0;color:#7a4b06}.tg-pg{background:#fbdcc7;color:#8a3d09}.tg-ab{background:#f6d4d4;color:#8a2b2b}
+@media(max-width:640px){.pa{width:calc(100% + 24px);margin:0 -12px;font-size:11.5px}.pa .c1{width:38px}.pa .c5{width:30px}.pa thead th,.pa thead td{font-size:11.5px}.pa-j{padding-left:3px!important;font-size:11px}.pa button.li{letter-spacing:-.02em}.pa thead .avatar{width:27px;height:27px;font-size:9px;letter-spacing:-.03em}.cpt{font-size:12px}}
+:root{color-scheme:light}
+.pa-side{display:none}.pa td.sel button{outline:3px solid var(--ink);outline-offset:-3px}
+@media(min-width:1100px){
+.pa-on .wrap,.pa-on header.top .in{max-width:1500px}.pa-on .wrap{padding-right:420px}
+.pa-side,.modal.panneau{position:fixed;top:var(--toph,62px);bottom:0;right:max(0px,calc((100vw - 1500px)/2));width:400px;border-left:1px solid var(--line);background:var(--card)}
+.pa-side{display:block;padding:22px;color:var(--muted);font-size:14px;z-index:5}.pa-side b{color:var(--ink);font-size:16px}
+.modal.panneau{z-index:19;display:block;animation:none;inset-inline-start:auto}.modal.panneau .sheet{max-width:none;max-height:none;height:100%;border-radius:0;padding:18px 18px 100px;animation:none}
+.pa-on nav.tabs{left:calc((100vw - 400px)/2)}}
+.nr-so{--nr:#1f6fff}.nr-pg{--nr:#f07800}.nr-abs{--nr:#e00000}.nrt{color:var(--nr);font-weight:700}
+.pa-i button.nr,.pa-l.nr{box-shadow:inset 0 0 0 1.5px var(--nr),inset 0 0 0 3.5px #fff}
+.pa .c1{width:58px}.pa .c5{width:64px}.pa-n .c5{width:46px}.cpt th:first-child{min-width:112px}.cpt td.hi{background:#fde3e1;color:#b3423c}.cpt td.lo{background:#e1ebf8;color:#2f63b8}.pa-i .st-eviter{color:var(--ink)}.pa td.sel button.li,.pa td.sel button{outline:3px solid var(--ink);outline-offset:-3px}
+@media(max-width:640px){.pa .c1{width:38px}.pa .c5{width:31px}.pa-n .c5{width:24px}.pa-n thead .avatar{width:22px;height:22px;font-size:8px}}
+.legend .pa-l{display:inline-grid;place-items:center;gap:0;flex:none}
 </style>
 </head>
 <body>
@@ -933,7 +960,7 @@ var Engine = (function () {
   }
 
   return {
-    figer: figer, appliquerEchange: appliquerEchange, conflitsEchange: conflitsEchange, tient: tient,
+    appliquerCommentaires: appliquerCommentaires, figer: figer, appliquerEchange: appliquerEchange, conflitsEchange: conflitsEchange, tient: tient,
     MOTEUR: MOTEUR, lireCommentaire: lireCommentaire, expliquer: expliquer, lireRemarque: lireRemarque, listDays: listDays, addDays: addDays, dow: dow, lundi: lundi, isWE: isWE, feries: feries, dayType: dayType, isSalleDay: isSalleDay,
     TYPES: TYPES, RULE_TYPES: RULE_TYPES, decrire: decrire, generer: generer, deriver: deriver, statut: statut
   };
@@ -1094,6 +1121,27 @@ function installer() {
     <div class="row" style="justify-content:flex-end"><button class="btn" data-close>OK</button></div>`);
 }
 
+/* ---------------- Retour au même endroit après un rechargement, mise à jour sans tout redessiner ---------------- */
+function garderPlace() { if (!S.me) return; try { sessionStorage.setItem(PREF + 'place', JSON.stringify({ qui: S.me.email, tab: S.tab, asub: S.asub || '', y: scrollY, t: Date.now() })); } catch (e) {} }
+window.addEventListener('pagehide', garderPlace);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') garderPlace(); });
+/** Après un rechargement, on revient au même onglet et au même endroit (valable 12 h). */
+function reprendrePlace() {
+  let x = null; try { x = JSON.parse(sessionStorage.getItem(PREF + 'place') || 'null'); sessionStorage.removeItem(PREF + 'place'); } catch (e) {}
+  if (!x || S.tab || x.qui !== S.me.email || Date.now() - x.t > 432e5) return;
+  S.tab = x.tab; if (x.asub === 'reglages' || (x.asub === 'plan' && S.planning)) S.asub = x.asub; S.yRep = x.y; // render() corrige un onglet qui n'existe plus
+}
+/** Met à jour a pour qu'il corresponde à b en ne touchant que ce qui a changé : pas d'effet de rechargement. */
+function fusion(a, b) {
+  if (a.isEqualNode(b)) return;
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
+  if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+  [...a.attributes].forEach(x => { if (x.name !== 'open' && !b.hasAttribute(x.name)) a.removeAttribute(x.name); });
+  [...b.attributes].forEach(x => { if (a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value); });
+  const A = [...a.childNodes], B = [...b.childNodes];
+  B.forEach((y, i) => A[i] ? fusion(A[i], y) : a.appendChild(y)); A.slice(B.length).forEach(y => y.remove());
+}
+
 /* ---------------- Connexion Google ---------------- */
 function jwtExp(t) { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp * 1000; } catch (e) { return 0; } }
 function invitation() { try { return localStorage.getItem(PREF + 'invite') || ''; } catch (e) { return ''; } }
@@ -1148,8 +1196,10 @@ async function boot() {
   try {
     const d = await api('init');
     Object.assign(S, { me: d.me, config: d.config, comptes: d.internes, internes: participants(d.internes), saisies: d.saisies || {}, note: d.note || '', planning: d.planning, regles: d.regles || [], equipe: d.equipe || null, echanges: d.echanges || [], pending: {}, noteDirty: false });
-    const reprise = restorePending();
-    render();
+    S.ov = null; pileA.length = 0; S.paVu = [];
+    const reprise = restorePending(); reprendrePlace();
+    render(); if (S.tab !== 'admin' && S.yRep) { scrollTo(0, S.yRep); S.yRep = 0; }
+    vuA = Date.now();
     if (reprise) { toast('Modifications non envoyées récupérées — enregistrement…'); queueSave(); }
   } catch (e) {
     // Panne de réseau : on reste connecté et on propose de réessayer (la page de connexion ne sert que si l'accès est refusé).
@@ -1159,6 +1209,7 @@ async function boot() {
 
 /* ---------------- Rendu ---------------- */
 function render() {
+  document.body.classList.remove('pa-on'); fermerPanneaux();
   const isAdmin = S.me.role === 'admin';
   if (!S.tab || (S.me.hors && S.tab === 'dispo')) S.tab = isAdmin ? 'admin' : 'dispo';
   if (!isAdmin && S.tab === 'admin') S.tab = 'dispo';
@@ -1179,7 +1230,7 @@ function render() {
   <main class="wrap" id="view"></main>
   <nav class="tabs">${tabs.map(([k, l]) => `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${l}${k === 'echanges' && echPourMoi().length ? `<span class="bdg">${echPourMoi().length}</span>` : ''}</button>`).join('')}</nav>`;
   document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; render(); window.scrollTo(0, 0);
-    if (S.tab === 'planning' || S.tab === 'echanges') Promise.all([api('echanges'), api('getPlanning')]).then(([e, p]) => { const ch = JSON.stringify(e) !== JSON.stringify(S.echanges) || JSON.stringify(p) !== JSON.stringify(S.planning); S.echanges = e; S.planning = p; if (ch && (S.tab === 'planning' || S.tab === 'echanges') && !document.querySelector('.modal')) render(); }).catch(() => {}); });
+    if (S.tab === 'planning' || S.tab === 'echanges') { const n = modifs; Promise.all([api('echanges'), api('getPlanning')]).then(([e, p]) => { const ch = JSON.stringify(e) !== JSON.stringify(S.echanges) || empreinte(p) !== empreinte(S.planning); if (n !== modifs || envoiJours) return; S.echanges = e; S.planning = p; if (ch && (S.tab === 'planning' || S.tab === 'echanges') && !document.querySelector('.modal')) { const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {}); } });
   if ($('#out')) $('#out').onclick = () => confirmModal('Se déconnecter de l\'appli sur cet appareil ? Il faudra se reconnecter avec Google.', () => logout('', true));
   if (DEMO) {
     const vide = async f => { if (aEnvoyer()) { clearTimeout(saveTimer); await doSave(); } await f(); await boot(); };
@@ -1360,7 +1411,7 @@ async function doSave() {
   try {
     // « saisies » (tout) est joint par sécurité : un ancien serveur pas encore mis à jour l'utilise ;
     // le serveur corrigé n'applique que « changes » (les jours réellement modifiés).
-    await api('saveSaisies', { changes, noteChanged, note, saisies: S.saisies });
+    modifs++; await api('saveSaisies', { changes, noteChanged, note, saisies: S.saisies });
     Object.keys(changes).forEach(d => { if (JSON.stringify(S.pending[d]) === JSON.stringify(changes[d])) delete S.pending[d]; });
     if (noteChanged && S.note === note) S.noteDirty = false;
     savePending();
@@ -1370,15 +1421,23 @@ async function doSave() {
   finally { saving = false; }
   updSave();
 }
-// Retour sur l'appli (autre onglet, téléphone réveillé) : on recharge ses saisies pour ne pas travailler sur une version périmée.
+// Retour sur l'appli (autre onglet, téléphone réveillé) : on relit les données en silence, au plus une fois toutes les 2 minutes,
+// et on ne redessine que si quelque chose a vraiment changé.
+let vuA = Date.now(), modifs = 0; // modifs : change à chaque modification faite ici, pour ignorer une lecture partie avant
+const empreinte = o => JSON.stringify(o, (k, v) => k === 'alertes' ? undefined : v);
+const occupe = () => aEnvoyer() || saving || envoiJours || joursEnAttente.length || document.querySelector('.modal');
 document.addEventListener('visibilitychange', async () => {
-  if (document.visibilityState !== 'visible' || DEMO || !S.me || !(S.session || S.token)) return;
-  if (aEnvoyer() || saving || document.querySelector('.modal') || (!S.session && jwtExp(S.token) < Date.now() + 30000)) return;
+  if (document.visibilityState !== 'visible' || DEMO || !S.me || !(S.session || S.token) || Date.now() - vuA < 120000) return;
+  if (occupe() || (!S.session && jwtExp(S.token) < Date.now() + 30000)) return;
+  vuA = Date.now(); const n = modifs, plan = S.tab === 'admin' && S.asub === 'plan';
   try {
-    const d = await api('init');
-    if (aEnvoyer() || saving || document.querySelector('.modal')) return;
+    const [d, ov] = await Promise.all([api('init'), plan ? api('adminOverview') : null]);
+    if (occupe() || n !== modifs) return;
+    const etat = () => empreinte([S.me, S.config, S.comptes, S.saisies, S.note, S.planning, S.regles, S.equipe, S.echanges, plan && S.ov ? [S.ov.saisies, S.ov.notes] : 0]), avant = etat();
     Object.assign(S, { me: d.me, config: d.config, comptes: d.internes, internes: participants(d.internes), saisies: d.saisies || {}, note: d.note || '', planning: d.planning, regles: d.regles || [], equipe: d.equipe || null, echanges: d.echanges || [] });
-    if (S.tab !== 'admin') render();
+    if (ov) poserOv(ov);
+    if (etat() === avant) return;
+    if (S.tab !== 'admin') { const y = scrollY; render(); scrollTo(0, y); } else if (S.asub === 'plan') { S.planning ? dessinerPlanAdmin() : render(); }
   } catch (e) {}
 });
 function updSave() { const p = $('.pulse'), t = $('#savetxt'); if (!p) return;
@@ -1408,9 +1467,11 @@ function renderPlanning() {
     </div></div>
   <nav class="pnav"><button data-f="ensemble" class="${ens ? 'on' : ''}">Planning général</button><button data-f="tous" class="${S.pfilter === 'tous' ? 'on' : ''}">Gardes</button>${S.internes.map(i => `<button data-f="interne" data-qui="${esc(i.email)}" class="pn-i ${parI && qui === i.email ? 'on' : ''}" style="--c:${esc(i.couleur)}"><span class="dot" style="background:${esc(i.couleur)}"></span>${esc(i.nom)}</button>`).join('')}</nav>
   ${echPourMoi().length ? `<div class="banner" id="goech" style="cursor:pointer">⇄ ${echPourMoi().length} proposition(s) d'échange pour toi — voir l'onglet Échanges</div>` : ''}
+  ${isAdmin && S.ov ? renfortHTML(p) : ''}
   ${isAdmin && p.alertes.filter(a => a.type !== 'info').length ? `<div class="banner warn">${p.alertes.filter(a => a.type !== 'info').length} point(s) à vérifier — détails dans l'onglet Admin.</div>` : ''}
   ${!ens && !parI ? '<div class="row" style="gap:8px;margin:14px 0 10px;flex-wrap:wrap"><button class="btn sm" id="prg">Imprimer le planning de garde</button><button class="btn soft sm" id="cpg">Copier pour un tableur</button></div>' : ''}
   ${ens ? `<div class="gv" role="group" aria-label="Présentation du planning général"><button data-gv="semaine" class="${S.gvue !== 'liste' ? 'on' : ''}">Par semaine</button><button data-gv="liste" class="${S.gvue === 'liste' ? 'on' : ''}">Liste complète</button></div>` : ''}
+  ${parI ? '' : `<div class="card" style="padding:12px">${compteursHTML(p)}</div>`}
   ${ens ? (S.gvue === 'liste' ? listeHTML(p) : overviewHTML(p, me)) : parI ? interneHTML(p, byDate, qui) : calHTML(p, byDate, me, false)}
   ${equilibreHTML(p)}
   <div class="card"><h2>Compteurs</h2><p class="muted small" style="margin:2px 0 8px">Planning actuel, échanges compris.</p><div class="scroll">${statsTable(p)}</div></div>`;
@@ -1573,18 +1634,19 @@ function dayModal(j) {
     : '<div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn ghost" data-close>Fermer</button></div>'}`,
     m => { m.querySelectorAll('[data-ech]').forEach(b => b.onclick = () => { m.remove(); echangeModal(j.date, b.dataset.ech); });
       if (!isAdmin) return;
-      if (!S.ov) api('adminOverview').then(o => { S.ov = o; // absences et souhaits affichés dans les listes dès qu'ils sont chargés
+      if (!S.ov) api('adminOverview').then(o => { poserOv(o); // absences et souhaits affichés dans les listes dès qu'ils sont chargés
         ['#mg', '#ms'].forEach(q => { const el = $(q, m); if (el) { const v = el.value; el.innerHTML = opt(v); el.value = v; } }); }).catch(() => {});
-      $('#sg', m).onclick = async () => {
+      $('#sg', m).onclick = () => {
         const data = { date: j.date, garde: $('#mg', m).value };
         if ($('#ms', m)) { data.salle = $('#ms', m).value; data.salleSemaine = $('#mw', m).checked; }
-        $('#sg', m).disabled = true;
-        try { S.planning = await api('adminSetJour', data); m.remove(); toast('Modification enregistrée'); render(); } catch (e) { toast(e.message); $('#sg', m).disabled = false; } }; });
+        m.remove(); const by = data.salleSemaine ? S.planning.jours.filter(x => x.salle != null && Engine.lundi(x.date) === Engine.lundi(j.date)) : [];
+        const chg = [data.garde !== (j.garde || '') && { date: j.date, poste: 'GARDE', e: data.garde }].concat(by.length ? by.map(x => ({ date: x.date, poste: 'SALLE', e: data.salle })) : 'salle' in data && data.salle !== (j.salle || '') ? [{ date: j.date, poste: 'SALLE', e: data.salle }] : []).filter(Boolean);
+        if (chg.length) appliquerChg(chg); else toast('Rien à modifier'); }; });
 }
 
 async function lancer(btn) {
-  if (btn) { btn.disabled = true; btn.textContent = 'Calcul en cours…'; }
-  try { S.planning = await genererPlanning(); try { S.echanges = await api('echanges'); } catch (e) {} toast('Planning calculé'); S.tab = 'planning'; render(); window.scrollTo(0, 0); }
+  if (btn) { btn.disabled = true; btn.textContent = 'Calcul en cours… (jusqu\'à 1 min)'; }
+  try { S.planning = await genererPlanning(); pileA.length = 0; S.paVu = []; try { S.echanges = await api('echanges'); } catch (e) {} toast('Planning calculé'); S.tab = 'planning'; render(); window.scrollTo(0, 0); }
   catch (e) { toast(e.message); if (btn) { btn.disabled = false; btn.textContent = '▶ Lancer le planning'; } }
 }
 
@@ -1612,30 +1674,382 @@ function tableHeures(p) {
   <p class="small muted" style="margin:8px 0 0">Sur ${f1(p.jours.length / 7)} semaines, semaines off comprises. Journée 8 h 45 à 18 h = 9 h 15 · nuit de semaine 18 h à 8 h 45 = 14 h 45 · samedi, dimanche et férié = 24 h. Une garde de 24 h est comptée le jour où elle commence.</p>`;
 }
 /* Calcul sur l'appareil de l'administrateur (dans un fil à part, l'écran ne se fige pas), puis enregistrement dans le Google Sheet. */
+/** Relance le calcul (3 essais au plus) tant qu'il reste un poste vide évitable ou une règle non respectée, et garde le meilleur. */
+function calculer(E, cfg, internes, saisies, regles, impossibles) {
+  let best = null;
+  for (const seed of [20270201, 1, 2]) {
+    const aff = E.generer(cfg, internes.map(i => i.email), saisies, regles, { seed }), al = E.deriver(cfg, internes, saisies, aff, regles).alertes, n = t => al.filter(a => a.type === t).length, trous = n('trou');
+    const note = trous * 1000 + n('conflit') * 1000 + n('regle') * 10 + n('preference'); if (!best || note < best.note) best = { aff, note };
+    if (trous <= impossibles && !n('conflit') && !n('regle')) break;
+  }
+  return best.aff;
+}
 async function genererPlanning() {
   if (DEMO) return api('adminGenerate', {});
-  const ov = await api('adminOverview'), cfg = Object.assign({}, ov.config, { moteur: ov.moteur || {}, notes: ov.notes || {}, renforts: ov.internes.filter(i => i.renfort).map(i => i.email) }), args = [cfg, participants(ov.internes).map(i => i.email), ov.saisies, ov.regles || [], {}];
+  const ov = poserOv(await api('adminOverview')), cfg = Object.assign({}, ov.config, { moteur: ov.moteur || {}, notes: ov.notes || {}, renforts: ov.internes.filter(i => i.renfort).map(i => i.email) }), args = [cfg, participants(ov.internes), ov.saisies, ov.regles || [], postesImpossibles().length];
   let aff = null;
   try {
     const src = [...document.scripts].map(x => x.textContent).find(t => t.includes('var Engine = (function')), i = src.indexOf('var Engine = (function'), code = src.slice(i, src.indexOf('\n})();', i) + 6);
     aff = await new Promise((ok, ko) => {
-      const w = new Worker(URL.createObjectURL(new Blob([code + ';onmessage=function(e){try{postMessage({aff:Engine.generer.apply(null,e.data)})}catch(x){postMessage({err:String(x)})}}'], { type: 'text/javascript' })));
+      const w = new Worker(URL.createObjectURL(new Blob([code + ';' + calculer + ';onmessage=function(e){try{postMessage({aff:calculer.apply(null,[Engine].concat(e.data))})}catch(x){postMessage({err:String(x)})}}'], { type: 'text/javascript' })));
       w.onmessage = e => { w.terminate(); e.data.aff ? ok(e.data.aff) : ko(new Error(e.data.err)); }; w.onerror = e => { w.terminate(); ko(e); }; w.postMessage(args);
     });
-  } catch (e) { await new Promise(r => setTimeout(r, 50)); aff = Engine.generer.apply(null, args); }
+  } catch (e) { await new Promise(r => setTimeout(r, 50)); aff = calculer(Engine, ...args); }
   try { return await api('adminSavePlanning', { aff }); }
   catch (e) { throw /Action inconnue/.test(e.message) ? new Error('Le code Apps Script n\'est pas encore à jour : colle la dernière version, puis relance.') : e; }
 }
+/* ----- Admin : planning général modifiable (postes, souhaits, absences et compteurs sur une seule page) ----- */
+const TAGS = { souhait: ['Souhait', 'tg-ok'], dispo: ['Dispo', 'tg-di'], eviter: ['Éviter', 'tg-ev'], pas_garde: ['Pas de garde', 'tg-pg'], indispo: ['Absent', 'tg-ab'] };
+const NOM_POSTE = { GARDE: 'Garde', SALLE: 'Semaine de jour' };
+const estRenfort = e => S.internes.some(i => i.email === e && i.renfort);
+const fermerPanneaux = () => document.querySelectorAll('.modal.panneau').forEach(m => m.remove());
+const sousMenuAdmin = () => S.planning ? `<div class="gv" role="group" aria-label="Partie de l'administration"><button data-as="plan" class="${S.asub === 'plan' ? 'on' : ''}">Planning général</button><button data-as="reglages" class="${S.asub !== 'plan' ? 'on' : ''}">Règles et réglages</button></div>` : '';
+function lierSousMenu() { document.querySelectorAll('[data-as]').forEach(b => b.onclick = () => { S.asub = b.dataset.as; document.body.classList.remove('pa-on'); fermerPanneaux(); renderAdmin(); window.scrollTo(0, 0); }); }
+/** Données de l'administrateur : « tous » = tous les comptes, « internes » = ceux qui sont dans le planning. */
+function poserOv(o) { o.tous = o.tous || o.internes; o.internes = participants(o.tous); S.ov = o; S.comptes = o.tous; S.internes = o.internes; S.regles = o.regles || []; return o; }
+const cfgLocale = () => Object.assign({}, S.ov.config, { moteur: S.ov.moteur || {}, notes: S.ov.notes || {}, renforts: S.internes.filter(i => i.renfort).map(i => i.email) });
+const deriverLocal = aff => Engine.deriver(cfgLocale(), S.internes, S.ov.saisies, aff, S.regles);
+/** Recalcule codes, compteurs et alertes sur l'appareil après une modification. Une fois le planning montré aux internes, l'équilibre reste celui du planning initial. */
+function recalculer(p) {
+  if (!p || !S.ov) return p;
+  try {
+    const n = deriverLocal(affPlanning()), eq = /^Équilibre non respecté/;
+    if (S.config.publie === 'oui') { n.equilibre = p.equilibre; n.alertes = p.alertes.filter(a => eq.test(a.msg)).concat(n.alertes.filter(a => !eq.test(a.msg))); }
+    n.equilibre.fige = p.equilibre.fige; return n;
+  } catch (e) { return p; }
+}
+
+/** Décompte par interne, échanges compris. */
+function decompte(p) {
+  const r = {}; S.internes.forEach(i => { const s = p.stats[i.email] || {}; r[i.email] = { salle: 0, sem: s.semainesSalle || 0, off: s.semOff || 0, gardes: 0, nuits: 0, ven: 0, sam: 0, dim: 0, h24: 0, h: 0 }; });
+  p.jours.forEach(j => {
+    if (r[j.salle]) { r[j.salle].salle++; r[j.salle].h += H_JOUR; }
+    const x = r[j.garde]; if (!x) return; x.gardes++;
+    if (j.type === 'nuit') { x.nuits++; x.h += H_NUIT; if (Engine.dow(j.date) === 5) x.ven++; } else { x.h24++; x.h += H_24; j.type === 'samedi' ? x.sam++ : x.dim++; }
+  });
+  return r;
+}
+const LIGNES_C = [['sem', 'Semaines de jour'], ['gardes', 'Gardes'], ['ven', 'Vendredis'], ['h24', 'Gardes de 24 h'], ['nuits', 'Nuits'], ['sam', 'Samedis'], ['dim', 'Dimanches et fériés'], ['salle', 'Journées'], ['off', 'Semaines off'], ['h', 'Heures']];
+const SANS_ECART = ['salle', 'off', 'h'];
+/** Une ligne de compteur : rouge = le plus, bleu = le moins, entre internes à l'équilibre seulement. */
+function ligneCompteur(D, k) {
+  const V = duRoulement().map(i => D[i.email][k]), mx = Math.max(...V), mn = Math.min(...V);
+  return S.internes.map(i => { const v = D[i.email][k]; return `<td class="${i.renfort || SANS_ECART.includes(k) || mx <= mn ? '' : v === mx ? 'hi' : v === mn ? 'lo' : ''}">${k === 'h' ? Math.round(v) : v}</td>`; }).join('');
+}
+function compteursHTML(p) {
+  const d = decompte(p);
+  return `<div class="scroll"><table class="cpt"><tr><th></th>${S.internes.map(i => `<th style="color:color-mix(in srgb,${esc(i.couleur)} 75%,#000)">${esc(i.nom)}</th>`).join('')}</tr>${LIGNES_C.slice(0, 4).map(([k, l]) => `<tr><th>${l}</th>${ligneCompteur(d, k)}</tr>`).join('')}</table></div>`;
+}
+
+/* --- Souhaits lus comme le calcul les lit : statuts, commentaires et remarques générales --- */
+function souhaitsLus() {
+  const o = S.ov; if (!o) return {}; if (S._sl === o) return S._sv;
+  const v = Engine.appliquerCommentaires(o.saisies), imp = {};
+  (S.regles || []).filter(r => r.actif !== false && r.type === 'garde_imposee').forEach(r => imp[r.qui + '|' + r.date] = 1);
+  S.internes.forEach(i => { const n = (o.notes || {})[i.email]; if (!n) return; const l = Engine.lireRemarque(n, o.config), s = v[i.email] = v[i.email] || {};
+    l.absences.forEach(d => s[d] = Object.assign({}, s[d], { s: 'indispo' })); l.regles.forEach(r => { if (r.type === 'garde_imposee') imp[i.email + '|' + r.date] = 1; }); });
+  S._sl = o; S._sv = v; S._imp = imp; return v;
+}
+const souhaitDe = (e, d) => Object.assign({ s: 'dispo' }, (souhaitsLus()[e] || {})[d]);
+const brutDe = (e, d) => ((S.ov.saisies[e] || {})[d]) || {};
+/** Un renfort n'est disponible que les jours qu'il a cochés (ou pour une garde imposée). */
+function libreRenfort(e, d) { const s = souhaitDe(e, d).s; return s === 'souhait' || (!!(S._imp[e + '|' + d] || S._imp['*|' + d]) && s !== 'indispo' && s !== 'pas_garde'); }
+/* État de travail : { date: { g: garde, s: interne de semaine (null hors semaine), we } } */
+function etatPlan() { const t = {}; S.planning.jours.forEach(j => t[j.date] = { g: j.garde || '', s: j.salle, we: j.we }); return t; }
+function avecChangements(t, chg) { const n = Object.assign({}, t); chg.forEach(x => { const j = n[x.date] = Object.assign({}, n[x.date]); if (x.poste === 'GARDE') j.g = x.e; else j.s = x.e; }); return n; }
+/** Problèmes de l'interne e le jour d : dur = conflit pour le calcul, repos = repos de garde non respecté, mou = à savoir. */
+function soucis(t, e, d) {
+  const j = t[d], r = { dur: [], mou: [], repos: false }; if (!j) return r;
+  const g = j.g === e, s = j.s === e; if (!g && !s) return r;
+  const x = souhaitDe(e, d), v = t[Engine.addDays(d, -1)], abs = x.s === 'indispo', absJ = abs || !!x.j, veille = !!v && v.g === e, le = `le ${+d.slice(8)}/${d.slice(5, 7)}`, rf = estRenfort(e);
+  if (rf && !libreRenfort(e, d)) r.dur.push(`pas disponible ${le}`);
+  if (g) {
+    if (abs || (j.we && absJ)) r.dur.push(`absent(e) ${le}`); else if (x.s === 'pas_garde') r.dur.push(`« pas de garde » ${le}`);
+    if (veille) { r.repos = true; r.dur.push(`deux gardes d'affilée ${le}`); }
+    if (souhaitDe(e, Engine.addDays(d, 1)).s === 'indispo') r.mou.push(`absent(e) le lendemain de la garde du ${le.slice(3)}`);
+    if (s && Engine.dow(d) !== 5) r.mou.push(`journée puis nuit ${le}`);
+  }
+  if (s) {
+    if (veille) { r.repos = true; r.dur.push(`de journée ${le}, son repos de garde`); }
+    if (absJ) r.dur.push(`absent(e) en journée ${le}`);
+    if (rf) r.mou.push('en renfort, ne fait pas de semaine de jour en principe');
+  }
+  if (x.s === 'eviter') r.mou.push(`jour à éviter ${le}`);
+  return r;
+}
+/** Ce que l'interne e avait posé le jour d et qui n'est pas respecté : ['abs' | 'pg' | 'so', texte], ou null. */
+function nonRespecte(t, e, d) {
+  const j = t[d]; if (!j) return null;
+  const x = souhaitDe(e, d), g = j.g === e, s = j.s === e, rf = estRenfort(e);
+  if ((x.s === 'indispo' && (g || s)) || (x.j && (s || (j.we && g)))) return ['abs', 'Absence non respectée'];
+  if (x.s === 'pas_garde' && g) return ['pg', '« Pas de garde » non respecté'];
+  if (rf && (g || s) && !libreRenfort(e, d)) return ['abs', 'Pas disponible ce jour-là'];
+  if (x.s === 'eviter' && (g || s)) return ['so', 'Souhait non respecté : jour à éviter'];
+  if (x.s === 'souhait' && !g && !rf) return ['so', 'Souhait non respecté : garde voulue'];
+  const c = brutDe(e, d).c; if (!c || rf) return null;
+  const l = Engine.lireCommentaire(c), lu = Engine.lundi(d), dans = f => [0, 1, 2, 3, 4, 5, 6].some(k => f(t[Engine.addDays(lu, k)] || {}));
+  if (l.semaine && !dans(y => y.s === e)) return ['so', 'Souhait non respecté : semaine de jour voulue'];
+  if (l.pasSemaine && dans(y => y.s === e)) return ['so', 'Souhait non respecté : pas de semaine de jour cette semaine-là'];
+  if (l.off && dans(y => y.s === e || y.g === e)) return ['so', 'Souhait non respecté : semaine off voulue'];
+  return null;
+}
+/* Règles du calcul (gardes maximum, jours interdits, semaines rapprochées, équilibre…) : on compare ses alertes avant et après. */
+const affDe = t => { const a = { gardes: {}, salle: {} }; Object.entries(t).forEach(([d, j]) => { a.gardes[d] = j.g ? [j.g] : []; if (j.s != null) a.salle[d] = j.s; }); return a; };
+const clesAlertes = p => { const m = {}; p.alertes.forEach(a => m[a.date + '|' + a.msg] = 1); return m; };
+/** Ce qu'un changement ajoute comme problèmes (ceux qui existaient déjà ne comptent pas). */
+function effet(t, chg, qui, avant) {
+  const n = avecChangements(t, chg), jours = [...new Set(chg.flatMap(x => [x.date, Engine.addDays(x.date, 1)]))].sort(), dur = [], mou = [];
+  qui.forEach(e => jours.forEach(d => { const a = soucis(t, e, d), b = soucis(n, e, d); b.dur.forEach(m => { if (!a.dur.includes(m)) dur.push(nomDe(e) + ' : ' + m); }); b.mou.forEach(m => { const x = nomDe(e) + ' : ' + m; if (!a.mou.includes(m) && !mou.includes(x)) mou.push(x); }); }));
+  const p = deriverLocal(affDe(n)), A = avant.cles, okA = {}; (avant.p.equilibre.ecarts || []).forEach(x => okA[x.cle] = x.ok);
+  p.alertes.forEach(a => { if (A[a.date + '|' + a.msg]) return;
+    if (/^Règle non respectée/.test(a.msg)) dur.push(a.msg.slice(22)); else if (/^(Préférence non respectée|Semaines de jour rapprochées)/.test(a.msg)) mou.push(a.msg); });
+  if (S.config.publie !== 'oui' && p.equilibre.ecarts.some(x => !x.ok && okA[x.cle] !== false)) mou.push('l\'écart entre internes dépasse la limite');
+  return { dur: [...new Set(dur)], mou: [...new Set(mou)] };
+}
+const etatAvant = t => { const p = deriverLocal(affDe(t)); return { p, cles: clesAlertes(p) }; };
+
+/* Un « bloc » = ce qu'on déplace ensemble : une garde, une journée, ou les journées d'un interne dans la semaine. */
+function blocsDe(poste, entier) {
+  const J = S.planning.jours;
+  if (poste === 'GARDE') return J.map(j => ({ e: j.garde || '', items: [{ date: j.date, poste }] }));
+  const S5 = J.filter(j => j.salle != null); if (!entier) return S5.map(j => ({ e: j.salle || '', items: [{ date: j.date, poste }] }));
+  const m = {}; S5.forEach(j => { const l = Engine.lundi(j.date), k = l + '|' + (j.salle || ''); (m[k] = m[k] || { e: j.salle || '', sem: true, lundi: l, items: [] }).items.push({ date: j.date, poste }); });
+  return Object.values(m);
+}
+const dateBloc = b => { const d = b.items.map(x => x.date); return b.sem ? `sem. du ${+b.lundi.slice(8)} ${MOIS[+b.lundi.slice(5, 7) - 1]}${d.length < 3 ? ` (${d.length} j.)` : ''}` : fd(d[0]); };
+const tag = (s, e) => estRenfort(e) ? (s === 'souhait' ? '<span class="tgs tg-ok">Disponible</span>' : '<span class="tgs tg-ab">Pas disponible</span>') : `<span class="tgs ${TAGS[s][1]}">${TAGS[s][0]}</span>`;
+/** Étiquettes de souhait de e sur les jours d'un bloc (la plus gênante d'abord). */
+function tagBloc(e, b) {
+  if (estRenfort(e)) return tag(b.items.every(x => libreRenfort(e, x.date)) ? 'souhait' : 'indispo', e);
+  const o = ['indispo', 'pas_garde', 'eviter', 'souhait', 'dispo'], l = [...new Set(b.items.map(x => { const y = souhaitDe(e, x.date); return y.j && (x.poste === 'SALLE' || S.byDatePA[x.date].we) ? 'indispo' : x.poste === 'SALLE' && ['souhait', 'pas_garde'].includes(y.s) ? 'dispo' : y.s; }))].sort((x, y) => o.indexOf(x) - o.indexOf(y));
+  return (l.length > 1 ? l.filter(x => x !== 'dispo') : l).map(s => tag(s, e)).join('');
+}
+
+/* --- Trop d'absences en même temps : faire appel à un renfort --- */
+/** Peut prendre ce poste ce jour-là, sans compter les repos de garde. */
+function peutPrendre(e, d, poste, we) {
+  const x = souhaitDe(e, d), rf = estRenfort(e); if (x.s === 'indispo') return false;
+  if (poste === 'SALLE') return !rf && !x.j;
+  if (x.s === 'pas_garde' || (we && x.j) || (rf && !libreRenfort(e, d))) return false;
+  return !(S.regles || []).some(r => r.actif !== false && r.force !== 'souple' && (r.qui === e || r.qui === '*') && ((r.type === 'pas_garde_date' && r.date === d) || (r.type === 'jours_interdits' && (r.jours || []).map(Number).includes(Engine.dow(d)))));
+}
+/** Postes que personne ne peut couvrir, quelle que soit la répartition : on cherche jour après jour la meilleure couverture possible,
+    en respectant les absences et le repos du lendemain. Renvoie [{ date, poste }]. */
+function postesImpossibles() {
+  const c = S.ov.config, F = Engine.feries(c), E = S.internes.map(i => i.email); souhaitsLus();
+  let etats = { '': { n: 0, trous: null } };
+  Engine.listDays(c.debut, c.fin).forEach(d => {
+    const we = Engine.isWE(d, F), sem = Engine.isSalleDay(d, F), G = E.filter(e => peutPrendre(e, d, 'GARDE', we)), Sa = sem ? E.filter(e => peutPrendre(e, d, 'SALLE')) : [], suite = {};
+    Object.entries(etats).forEach(([v, x]) => { let n = x.n, tr = x.trous; if (sem && !Sa.some(e => e !== v)) { n++; tr = { date: d, poste: 'SALLE', av: tr }; }
+      const met = (g, n2, t2) => { if (!suite[g] || n2 < suite[g].n) suite[g] = { n: n2, trous: t2 }; };
+      G.forEach(e => { if (e !== v) met(e, n, tr); }); met('', n + 1, { date: d, poste: 'GARDE', av: tr }); });
+    etats = suite;
+  });
+  let b = Object.values(etats).sort((a, z) => a.n - z.n)[0].trous; const out = []; while (b) { out.unshift({ date: b.date, poste: b.poste }); b = b.av; } return out;
+}
+const periodeTxt = (a, b) => { const j = x => +x.slice(8), m = x => MOIS_L[+x.slice(5, 7) - 1]; return a === b ? `le ${j(a)} ${m(a)}` : a.slice(0, 7) === b.slice(0, 7) ? `du ${j(a)} au ${j(b)} ${m(b)}` : `du ${j(a)} ${m(a)} au ${j(b)} ${m(b)}`; };
+const absentsDe = jours => duRoulement().filter(i => jours.some(d => ['indispo', 'pas_garde'].includes(souhaitDe(i.email, d).s) || souhaitDe(i.email, d).j)).map(i => i.nom);
+/** Messages pour l'administrateur : [{ grave, texte }]. Avec un planning : ses postes vides. Sans planning : les postes impossibles à couvrir. */
+function besoinRenfort(p) {
+  if (!S.ov || duRoulement().length < 3) return [];
+  const out = [], c = S.ov.config, vus = {}; let trous = postesImpossibles();
+  if (p) {
+    const t = etatPlan(), av0 = etatAvant(t); trous = [];
+    p.jours.forEach(j => [['GARDE', !j.garde], ['SALLE', j.salle === '']].forEach(([poste, vide]) => { if (!vide) return;
+      const l = S.internes.filter(i => !(poste === 'SALLE' && i.renfort) && !effet(t, [{ date: j.date, poste, e: i.email }], [i.email], av0).dur.length);
+      l.length ? out.push({ grave: false, date: j.date, texte: `${poste === 'GARDE' ? 'Garde' : 'Journée'} non pourvue ${periodeTxt(j.date, j.date)} : ${l.map(i => i.nom).join(' ou ')} peu${l.length > 1 ? 'vent' : 't'} la prendre sans conflit.` }) : trous.push({ date: j.date, poste }); }));
+  }
+  const gr = []; trous.forEach(x => { const g = gr[gr.length - 1]; if (g && Date.parse(x.date) - Date.parse(g[g.length - 1].date) <= 4 * 864e5) g.push(x); else gr.push([x]); });
+  gr.forEach(g => { const a = g[0].date, b = g[g.length - 1].date, jours = Engine.listDays(Engine.addDays(a, -1), Engine.addDays(b, 1)), abs = absentsDe(jours), ng = g.filter(x => x.poste === 'GARDE').length, ns = g.length - ng; Engine.listDays(a, b).forEach(d => vus[d] = 1);
+    out.push({ grave: true, date: a, texte: `${abs.length > 1 ? 'Trop d\'absences en même temps' : 'Équipe insuffisante'} ${periodeTxt(a, b)} : ${[ng ? ng + ' garde' + (ng > 1 ? 's' : '') : '', ns ? ns + ' journée' + (ns > 1 ? 's' : '') : ''].filter(Boolean).join(' et ')} sans personne${p ? '' : ' au minimum'}${abs.length ? ` (absents ou « pas de garde » : ${abs.join(', ')})` : ''}. Faire appel à un renfort pour ce conflit.` }); });
+  // équipe réduite à 2 internes ou moins pendant au moins 3 jours : tient sur le papier, mais très tendu
+  let run = []; const fin = () => { if (run.length >= 3 && !run.some(d => vus[d])) out.push({ grave: false, date: run[0], texte: `Équipe réduite ${periodeTxt(run[0], run[run.length - 1])} : ${duRoulement().length - Math.max(...run.map(d => duRoulement().filter(i => souhaitDe(i.email, d).s === 'indispo').length))} interne(s) présent(s) seulement (absents : ${duRoulement().filter(i => run.some(d => souhaitDe(i.email, d).s === 'indispo')).map(i => i.nom).join(', ')}). Un renfort est conseillé.` }); run = []; };
+  Engine.listDays(c.debut, c.fin).forEach(d => duRoulement().filter(i => souhaitDe(i.email, d).s !== 'indispo').length <= 2 ? run.push(d) : fin()); fin();
+  return out.sort((a, b) => b.grave - a.grave || (a.date < b.date ? -1 : 1));
+}
+const renfortHTML = p => { let l = []; try { l = besoinRenfort(p); } catch (e) {} return l.map(x => `<div class="banner ${x.grave ? 'err' : 'warn'} rfb" style="margin:10px 0 0">${x.grave ? '<b>⚠ Renfort nécessaire.</b> ' : ''}${esc(x.texte)}</div>`).join(''); };
+
+/* --- Modifications de l'administrateur : affichées tout de suite, envoyées l'une après l'autre en arrière-plan
+   (le serveur met plusieurs secondes à réécrire le Google Sheet). --- */
+let joursEnAttente = [], envoiJours = false;
+function appliquerJour(p, d) {
+  if (!p || !p.jours) return;
+  const l = Engine.lundi(d.date), ven = Engine.addDays(l, 4);
+  p.jours.forEach(j => {
+    if (j.date === d.date && 'garde' in d) j.garde = d.garde;
+    if ('salle' in d && j.salle != null && (d.salleSemaine ? j.date >= l && j.date <= ven : j.date === d.date)) j.salle = d.salle;
+  });
+}
+/** Réaffiche l'onglet en cours sans perdre sa place dans la page. */
+function rafraichir() { if (S.tab === 'admin' && S.asub === 'plan') dessinerPlanAdmin(); else if (S.tab !== 'admin') { const y = scrollY; render(); scrollTo(0, y); } }
+/** Une semaine entière pour le même interne part en un seul envoi. */
+function regrouper(lot) {
+  const out = lot.map(d => Object.assign({}, d)), sem = {}; S.planning.jours.forEach(j => { if (j.salle != null) (sem[Engine.lundi(j.date)] = sem[Engine.lundi(j.date)] || []).push(j.date); });
+  Object.values(sem).forEach(js => { const l = js.map(d => out.find(x => x.date === d && 'salle' in x && !x.salleSemaine)); if (js.length < 2 || l.some(x => !x || x.salle !== l[0].salle)) return;
+    l[0].salleSemaine = true; l.slice(1).forEach(x => delete x.salle); });
+  return out.filter(d => 'salle' in d || 'garde' in d);
+}
+async function enregistrerJour(data) {
+  const lot = regrouper([].concat(data)); modifs++;
+  lot.forEach(d => { joursEnAttente.push(d); appliquerJour(S.planning, d); }); S.planning = recalculer(S.planning); rafraichir(); toast('Enregistrement en cours…');
+  if (envoiJours) return;
+  envoiJours = true;
+  const echecs = []; let dernier = null;
+  while (joursEnAttente.length) {
+    const d = joursEnAttente[0];
+    try { dernier = await api('adminSetJour', d); } catch (e) { echecs.push(dlabel(d.date) + ' : ' + e.message); dernier = null; }
+    joursEnAttente.shift();
+  }
+  if (!dernier) { try { dernier = await api('getPlanning'); } catch (e) {} }
+  envoiJours = false; modifs++;
+  if (dernier) { const ch = empreinte(dernier) !== empreinte(S.planning), att = joursEnAttente.length; if (att) joursEnAttente.forEach(d => appliquerJour(dernier, d)); S.planning = dernier; if (att) S.planning = recalculer(S.planning); if (ch) rafraichir(); }
+  if (joursEnAttente.length) { const r = joursEnAttente; joursEnAttente = []; return enregistrerJour(r); } // modification faite pendant la dernière relecture
+  if (echecs.length) { pileA.length = 0; rafraichir(); modal(`<h2 style="font-size:20px">Non enregistré</h2><p>${esc(echecs.join(' ; '))}</p><p class="small">Le planning affiché est celui du serveur. Vérifie-le, puis refais cette modification.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-close>OK</button></div>`); }
+  else toast('Modifications enregistrées');
+}
+window.addEventListener('beforeunload', e => { if (joursEnAttente.length || envoiJours) { e.preventDefault(); e.returnValue = ''; } });
+
+/* --- Enregistrement en un clic, avec retour en arrière --- */
+const pileA = [];
+const valeurs = lot => { const by = {}; S.planning.jours.forEach(j => by[j.date] = j); return lot.map(d => { const o = { date: d.date }; if ('garde' in d) o.garde = by[d.date].garde || ''; if ('salle' in d) o.salle = by[d.date].salle || ''; return o; }); };
+function appliquerChg(chg) {
+  const m = {}; chg.forEach(x => { const d = m[x.date] = m[x.date] || { date: x.date }; if (x.poste === 'GARDE') d.garde = x.e; else d.salle = x.e; });
+  const lot = Object.values(m), sel = S.paSel; pileA.push({ avant: valeurs(lot), apres: lot });
+  document.querySelectorAll('.modal').forEach(x => x.remove()); S.paVu = lot.map(d => d.date); enregistrerJour(lot);
+  if (grandEcran() && sel) rouvrir(sel);
+}
+const rouvrir = sel => S.internes.some(i => i.email === sel[1]) ? interneJourModal(sel[0], sel[1]) : posteModal(sel[0], sel[1]);
+function annulerDernier() {
+  const x = pileA[pileA.length - 1]; if (!x) return;
+  const go = () => { pileA.pop(); const sel = document.querySelector('.modal.panneau') ? S.paSel : null; document.querySelectorAll('.modal').forEach(m => m.remove()); S.paVu = x.avant.map(d => d.date); enregistrerJour(x.avant); if (grandEcran() && sel) rouvrir(sel); };
+  JSON.stringify(valeurs(x.apres)) === JSON.stringify(x.apres.map(d => { const o = { date: d.date }; if ('garde' in d) o.garde = d.garde; if ('salle' in d) o.salle = d.salle; return o; })) ? go()
+    : confirmModal('Ces jours ont changé depuis cette modification (échange entre internes ou autre administrateur). Remettre quand même ce qu\'il y avait avant ?', go);
+}
+
+/* Sur grand écran, la fenêtre devient un panneau à droite : le planning reste visible et cliquable. */
+const grandEcran = () => matchMedia('(min-width:1100px)').matches;
+function panneau(m, date, col) {
+  m.classList.add('panneau'); S.paSel = [date, col]; marquerSel();
+  m.addEventListener('click', e => { if (e.target.closest('[data-close]') || !m.isConnected) { S.paSel = null; marquerSel(); } });
+}
+function marquerSel() { document.querySelectorAll('.pa .sel').forEach(x => x.classList.remove('sel')); if (!S.paSel || !document.querySelector('.modal.panneau')) return; const tr = document.querySelector(`.pa tr[data-d="${S.paSel[0]}"]`), td = tr && [...tr.children].find(x => (x.dataset.p || x.dataset.e) === S.paSel[1]); if (td) td.classList.add('sel'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const l = [...document.querySelectorAll('.modal')].pop(); if (l) { l.remove(); marquerSel(); } } });
+const listeEffet = f => f.dur.map(m => `<div class="pe-d">✕ ${esc(m)}</div>`).join('') + f.mou.map(m => `<div class="pe-m">! ${esc(m)}</div>`).join('');
+const siConflit = (f, chg) => f.dur.length ? confirmModal(`Attention : ${f.dur.join(' ; ')}. Le faire quand même ?`, () => appliquerChg(chg)) : appliquerChg(chg);
+
+/* --- Fenêtre d'un poste : échanger ou remplacer --- */
+function posteModal(date, poste, o) {
+  o = Object.assign({ mode: 'echanger', entier: true, gardes: false, q: '' }, o);
+  const J = S.planning.jours, by = {}; J.forEach(j => by[j.date] = j); S.byDatePA = by; const j = by[date]; if (!j || (poste === 'SALLE' && j.salle == null)) return;
+  const blocs = blocsDe(poste, o.entier), U = blocs.find(b => b.items.some(x => x.date === date)), A = U.e, t = etatPlan(), D = decompte(S.planning), av0 = etatAvant(t);
+  const mode = A ? o.mode : 'remplacer', salle = poste === 'SALLE';
+  const av = e => `<span class="avatar" style="width:24px;height:24px;font-size:10px;background:${esc(couleurDe(e))}">${esc(initials(nomDe(e)))}</span>`;
+  // avec les gardes : les deux internes échangent tout ce qu'ils font pendant ces deux semaines
+  const croiser = (a, b, V) => { const c = []; [U.lundi, V.lundi].forEach(l => [0, 1, 2, 3, 4, 5, 6].forEach(k => { const x = by[Engine.addDays(l, k)]; if (!x) return; if (x.garde === a || x.garde === b) c.push({ date: x.date, poste: 'GARDE', e: x.garde === a ? b : a }); if (x.salle && (x.salle === a || x.salle === b)) c.push({ date: x.date, poste: 'SALLE', e: x.salle === a ? b : a }); })); return c; };
+  const type = b => by[b.items[0].date].type === 'nuit' ? 'n' : '24';
+  const props = mode !== 'echanger' ? [] : blocs.filter(V => V.e && V.e !== A && !(U.sem && V.lundi === U.lundi)).map(V => {
+    const chg = salle && o.entier && o.gardes ? croiser(A, V.e, V) : U.items.map(x => ({ date: x.date, poste, e: V.e })).concat(V.items.map(x => ({ date: x.date, poste, e: A })));
+    const f = effet(t, chg, [A, V.e], av0), so = (e, b) => salle ? 0 : b.items.filter(x => souhaitDe(e, x.date).s === 'souhait').length, meme = salle || type(U) === type(V), ecart = Math.abs(Date.parse(V.items[0].date) - Date.parse(U.items[0].date)) / 864e5;
+    return { V, chg, f, meme, note: f.dur.length * 100 + f.mou.length * 8 - (so(V.e, U) + so(A, V)) * 6 + (meme ? 0 : 25) + ecart / 7 };
+  }).sort((a, b) => a.note - b.note);
+  const ligneE = x => `<div class="pe ${x.f.dur.length ? 'ko' : ''}" data-q="${esc(x.V.e)}"><div class="pe-t">${av(x.V.e)}<b>${esc(nomDe(x.V.e))}</b><span>${esc(dateBloc(x.V))}</span>${x.meme ? '' : `<span class="tgs tg-ev">${type(x.V) === '24' ? '24 h' : 'nuit'}</span>`}</div>
+      <div class="pe-s"><div>${esc(nomDe(x.V.e))}, ${esc(dateBloc(U))} ${tagBloc(x.V.e, U)}</div><div>${esc(nomDe(A))}, ${esc(dateBloc(x.V))} ${tagBloc(A, x.V)}</div>${listeEffet(x.f)}</div>
+      <button class="btn ${x.f.dur.length ? 'ghost' : 'accent'} sm" data-k="${props.indexOf(x)}">Échanger</button></div>`;
+  const ok = props.filter(x => !x.f.dur.length), ko = props.filter(x => x.f.dur.length), rem = {};
+  const mettre = e => rem[e] = rem[e] || effet(t, U.items.map(x => ({ date: x.date, poste, e })), [e], av0);
+  const remplace = mode === 'echanger' ? '' : S.internes.map(i => { const e = i.email, f = e === A ? { dur: [], mou: [] } : mettre(e), act = [j.garde === e ? 'garde' : '', j.salle === e ? 'journée' : '', (t[Engine.addDays(date, -1)] || {}).g === e ? 'repos de garde' : ''].filter(Boolean).join(' + '), com = brutDe(e, date).c;
+    return `<div class="pe ${f.dur.length ? 'ko' : ''}"><div class="pe-t">${av(e)}<b>${esc(i.nom)}</b>${tagBloc(e, U)}</div><div class="pe-s"><div>${act ? 'Ce jour : ' + act + ' · ' : ''}${salle ? `${D[e].sem} semaine(s) de jour` : `${D[e].gardes} garde(s) · ${D[e].h24} de 24 h`}</div>${com ? `<div>« ${esc(com)} »</div>` : ''}${listeEffet(f)}</div>
+      ${e === A ? '<span class="chip">En poste</span>' : `<button class="btn ${f.dur.length ? 'ghost' : 'accent'} sm" data-r="${esc(e)}">Mettre</button>`}</div>`; }).join('');
+  const re = n => posteModal(date, poste, Object.assign({}, o, n));
+  document.querySelectorAll('.modal').forEach(m => m.remove());
+  modal(`<div class="pm-h"><div><small class="muted">${salle && !o.entier ? 'Journée' : NOM_POSTE[poste]} · ${esc(dateBloc(U))}</small><h2 style="font-size:22px">${A ? esc(nomDe(A)) : 'Personne'}</h2></div>${A ? tagBloc(A, U) : ''}<button class="x" data-close aria-label="Fermer">✕</button></div>
+    ${A ? `<div class="gv"><button data-m="echanger" class="${mode === 'echanger' ? 'on' : ''}">Échanger</button><button data-m="remplacer" class="${mode !== 'echanger' ? 'on' : ''}">Remplacer</button></div>` : ''}
+    ${salle ? `<label class="row small pm-e"><input type="checkbox" id="pent" ${o.entier ? 'checked' : ''}> Toute la semaine</label>` : ''}
+    ${salle && o.entier && mode === 'echanger' ? `<label class="row small pm-e"><input type="checkbox" id="pgar" ${o.gardes ? 'checked' : ''}> Échanger aussi leurs gardes de ces deux semaines</label>` : ''}
+    ${mode === 'echanger' ? `<div class="pf"><button data-pf="">Tous</button>${S.internes.filter(i => i.email !== A).map(i => `<button data-pf="${esc(i.email)}">${esc(i.nom)}</button>`).join('')}</div>
+      <div id="pl-ok">${ok.map(ligneE).join('') || `<p class="small" style="margin:4px 0"><b>Aucun échange sans conflit.</b>${salle && o.entier && !o.gardes ? ' Essaie en échangeant aussi leurs gardes : <button class="btn soft sm" id="pgar2">Avec les gardes</button>' : ''}</p><ul class="small muted" style="margin:4px 0 8px;padding-left:18px">${S.internes.filter(i => i.email !== A).map(i => { const f = mettre(i.email).dur; return `<li>${f.length ? esc(f[0]) : `<b>${esc(i.nom)}</b> : peut prendre ce poste, mais aucun de ses jours ne convient en retour`}</li>`; }).join('')}</ul>`}</div>
+      ${ko.length ? `<details id="pl-ko"><summary class="small muted">Voir les ${ko.length} échanges avec conflit</summary>${ko.map(ligneE).join('')}</details>` : ''}`
+      : `${remplace}${A ? '<button class="btn ghost" style="width:100%;margin-top:10px" data-r="">Retirer, laisser vide</button>' : ''}`}`, m => {
+    panneau(m, date, poste);
+    m.querySelectorAll('[data-m]').forEach(b => b.onclick = () => re({ mode: b.dataset.m }));
+    if ($('#pent', m)) $('#pent', m).onchange = e => re({ entier: e.target.checked });
+    if ($('#pgar', m)) $('#pgar', m).onchange = e => re({ gardes: e.target.checked });
+    if ($('#pgar2', m)) $('#pgar2', m).onclick = () => re({ gardes: true });
+    const filtre = q => { o.q = q; m.querySelectorAll('[data-pf]').forEach(b => b.classList.toggle('on', b.dataset.pf === q)); m.querySelectorAll('.pe[data-q]').forEach(l => l.classList.toggle('hidden', !!q && l.dataset.q !== q)); };
+    m.querySelectorAll('[data-pf]').forEach(b => b.onclick = () => filtre(b.dataset.pf)); if (mode === 'echanger') filtre(o.q !== A ? o.q : '');
+    m.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const x = props[+b.dataset.k]; siConflit(x.f, x.chg); });
+    m.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const e = b.dataset.r, chg = U.items.map(x => ({ date: x.date, poste, e })); e ? siConflit(mettre(e), chg) : confirmModal('Laisser ce poste vide ? Il apparaîtra comme non pourvu.', () => appliquerChg(chg)); });
+  });
+}
+/* Fenêtre d'un interne un jour donné : son souhait, et le mettre sur un poste */
+function interneJourModal(date, e) {
+  const j = S.planning.jours.find(x => x.date === date), x = souhaitDe(e, date), com = brutDe(e, date).c, t = etatPlan(), av0 = etatAvant(t), nr = nonRespecte(t, e, date), so = soucis(t, e, date), rf = estRenfort(e);
+  const L = [['GARDE', j.garde], ['SALLE', j.salle]].filter(([p]) => p === 'GARDE' || j.salle != null).map(([p, q]) => { const chg = [{ date, poste: p, e }]; return { p, q, chg, f: q === e ? { dur: [], mou: [] } : effet(t, chg, [e], av0) }; });
+  document.querySelectorAll('.modal').forEach(m => m.remove());
+  modal(`<div class="pm-h"><div><small class="muted">${esc(cap(dlabel(date, true)))}</small><h2 style="font-size:22px">${esc(nomDe(e))}</h2></div>${rf ? tag(libreRenfort(e, date) ? 'souhait' : 'indispo', e) : tag(x.s, e)}<button class="x" data-close aria-label="Fermer">✕</button></div>${com ? `<p class="small">« ${esc(com)} »${Engine.expliquer(com) ? `<br><span class="muted">Compris : ${esc(Engine.expliquer(com))}</span>` : ''}</p>` : ''}${nr ? `<p class="small nrt nr-${nr[0]}">${esc(nr[1])}</p>` : ''}${so.repos ? `<p class="small pe-d">${esc(so.dur.filter(m => /affilée|repos/.test(m)).join(' ; '))}</p>` : ''}
+    ${L.map(({ p, q, f }, k) => { const ici = q === e; return `<div class="pe ${f.dur.length ? 'ko' : ''}"><div class="pe-t"><b>${p === 'SALLE' ? 'Journée' : 'Garde'}</b><span>${q ? esc(nomDe(q)) : 'personne'}</span></div><div class="pe-s">${listeEffet(f)}</div>
+      <button class="btn ${ici ? 'soft' : f.dur.length ? 'ghost' : 'accent'} sm" data-l="${k}">${ici ? 'Échanger' : 'Mettre'}</button></div>`; }).join('')}`, m => {
+    panneau(m, date, e); m.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const x = L[+b.dataset.l]; x.q === e ? posteModal(date, x.p) : siConflit(x.f, x.chg); }); });
+}
+
+/* --- La page --- */
+async function renderPlanAdmin() {
+  S.asub = 'plan'; const vieux = S.ov;
+  if (!vieux) $('#view').innerHTML = '<div class="spin"></div>'; else dessinerPlanAdmin();
+  const n = modifs;
+  try {
+    const o = await api('adminOverview'); if (occupe() || n !== modifs) { if (vieux) return; }
+    const av = vieux && empreinte([vieux.config, vieux.tous || vieux.internes, vieux.saisies, vieux.notes, vieux.regles]); const ap = empreinte([o.config, o.internes, o.saisies, o.notes, o.regles]); poserOv(o);
+    if (S.tab !== 'admin' || S.asub !== 'plan' || (vieux && av === ap)) return;
+    if (vieux) S.planning = recalculer(S.planning);
+    dessinerPlanAdmin();
+  } catch (e) { if (!vieux && S.tab === 'admin') $('#view').innerHTML = `<div class="banner err">${esc(e.message)}</div>`; }
+}
+function dessinerPlanAdmin() {
+  const p = S.planning, v = $('#view'), y = scrollY, F = fer(), t = etatPlan(), D = decompte(p), I = S.internes, foc = I.some(i => i.email === S.paFoc) ? S.paFoc : '';
+  if (!p || !v || !S.ov) return;
+  const nom = e => `<button class="li ${foc && foc !== e ? 'flou' : ''}" style="--c:${esc(couleurDe(e))}">${esc(nomDe(e))}</button>`, vide = '<button class="li lx">Vide</button>';
+  const plus = S.paPlus, lignes = plus ? LIGNES_C : LIGNES_C.slice(0, 4), aVoir = p.alertes.filter(a => a.type !== 'info');
+  let mois = '';
+  const rows = p.jours.map(j => {
+    const d = j.date, w = Engine.dow(d), fe = F.includes(d), m = d.slice(0, 7), sep = m !== mois ? `<tr class="lm" id="pa-${m}"><td colspan="${3 + I.length}">${cap(MOIS_L[+m.slice(5) - 1])}</td></tr>` : ''; mois = m;
+    return `${sep}<tr class="${fe ? 'fe' : j.we ? 'we' : ''} ${w === 1 ? 'l1' : ''} ${(S.paVu || []).includes(d) ? 'vu' : ''}" data-d="${d}"><td class="pa-j">${JOURS[w].slice(0, 2)} <b>${+d.slice(8)}</b></td>
+      <td data-p="SALLE">${j.salle != null ? (j.salle ? nom(j.salle) : vide) : ''}</td><td data-p="GARDE">${j.garde ? nom(j.garde) : vide}</td>
+      ${I.map(i => { const e = i.email, x = souhaitDe(e, d), c = brutDe(e, d).c, s = i.renfort ? (libreRenfort(e, d) ? 'souhait' : ['indispo', 'pas_garde'].includes(x.s) ? x.s : 'dispo') : x.s, q = soucis(t, e, d), nr = nonRespecte(t, e, d), a = (j.garde === e ? 'G' : '') + (j.salle === e ? 'J' : '') || ((t[Engine.addDays(d, -1)] || {}).g === e ? 'r' : '');
+        const lib = i.renfort ? (s === 'souhait' ? 'Disponible' : 'Pas disponible') : STATUTS[s].label;
+        return `<td class="pa-i" data-e="${esc(e)}"><button class="st-${s} ${q.repos ? 'pb' : nr ? 'nr nr-' + nr[0] : ''} ${foc && foc !== e ? 'flou' : ''}" title="${esc(i.nom)} : ${esc(lib)}${c ? ' · ' + esc(c) : ''}${nr ? ' · ' + esc(nr[1]) : ''}${q.repos ? ' · ' + esc(q.dur.join(', ')) : ''}">${a || STATUTS[s].icon || ''}${c ? '<i></i>' : ''}</button></td>`; }).join('')}</tr>`; }).join('');
+  document.body.classList.add('pa-on');
+  const html = `${sousMenuAdmin()}
+  <aside class="pa-side"><b>Échanger ou remplacer</b><p>Clique sur un nom ou une case du planning : les choix s'affichent ici, et tu gardes le planning sous les yeux.</p></aside>
+  <div class="pa-bar"><div class="row" style="gap:6px;flex-wrap:wrap">${[...new Set(p.jours.map(j => j.date.slice(0, 7)))].map(m => `<button class="btn soft sm" data-mo="${m}">${cap(MOIS_L[+m.slice(5) - 1])}</button>`).join('')}<button class="btn ghost sm" id="pa-u" ${pileA.length ? '' : 'disabled'}>↶ Annuler${pileA.length > 1 ? ` (${pileA.length})` : ''}</button></div>
+    ${renfortHTML(p)}
+    ${aVoir.length ? `<details class="banner warn" style="margin:10px 0 0"><summary>${aVoir.length} point(s) à vérifier</summary>${aVoir.map(a => `<div class="small">${a.date ? dlabel(a.date) + ' : ' : ''}${esc(a.msg)}</div>`).join('')}</details>` : '<div class="banner" style="margin:10px 0 0;background:#dff0e6;color:#1d4d33">✓ Toutes les règles sont respectées</div>'}
+    <div class="legend" style="margin:10px 0">${Object.entries(STATUTS).filter(([k]) => k !== 'dispo').map(([k, x]) => `<span><span class="pa-l st-${k}">${x.icon}</span>${x.short}</span>`).join('')}<span><b>G</b> garde · <b>J</b> journée · <b>r</b> repos · <b>●</b> commentaire</span></div><div class="legend" style="margin:0 0 10px"><b>Non respecté :</b><span><span class="pa-l nr nr-so"></span>souhait</span><span><span class="pa-l nr nr-pg"></span>pas de garde</span><span><span class="pa-l nr nr-abs"></span>absence</span><span><span class="pa-l pb"></span>repos de garde</span></div>
+    <p class="small muted" style="margin:0 0 8px">Touche un nom pour l'échanger ou le remplacer, une case pour voir ou placer cet interne, une initiale pour ne voir que lui.</p></div>
+  <table class="pa ${I.length > 6 ? 'pa-n' : ''}"><colgroup><col class="c1"><col><col>${I.map(() => '<col class="c5">').join('')}</colgroup><thead>
+    <tr><th colspan="3" class="pa-c"><button id="pa-p">${plus ? 'Moins de compteurs' : 'Plus de compteurs'}</button></th>${I.map(i => `<th><button class="avatar ${foc === i.email ? 'foc' : ''}" data-fo="${esc(i.email)}" style="background:${esc(i.couleur)}" aria-label="Ne voir que ${esc(i.nom)}" title="${esc(i.nom)}">${esc(i.nom.slice(0, 3))}</button></th>`).join('')}</tr>
+    ${lignes.map(([k, l]) => `<tr><th colspan="3" class="pa-c">${l}</th>${ligneCompteur(D, k)}</tr>`).join('')}
+    <tr class="pa-h"><th>Date</th><th>Semaine</th><th>Garde</th><th colspan="${I.length}">Souhaits et absences</th></tr></thead><tbody>${rows}</tbody></table>`;
+  if (v.querySelector('.pa')) { const n = v.cloneNode(false); n.innerHTML = html; fusion(v, n); } else v.innerHTML = html;
+  scrollTo(0, S.yRep || y); S.yRep = 0; if ($('.top')) document.documentElement.style.setProperty('--toph', $('.top').offsetHeight + 'px'); marquerSel();
+  lierSousMenu(); $('#pa-u').onclick = annulerDernier; $('#pa-p').onclick = () => { S.paPlus = !S.paPlus; dessinerPlanAdmin(); };
+  document.querySelectorAll('[data-fo]').forEach(b => b.onclick = () => { S.paFoc = S.paFoc === b.dataset.fo ? '' : b.dataset.fo; dessinerPlanAdmin(); });
+  document.querySelectorAll('[data-mo]').forEach(b => b.onclick = () => { const h = $('.pa thead').offsetHeight + $('.top').offsetHeight; scrollTo({ top: $('#pa-' + b.dataset.mo).getBoundingClientRect().top + scrollY - h, behavior: 'smooth' }); });
+  $('.pa tbody').onclick = ev => { const b = ev.target.closest('button'), td = ev.target.closest('td'), tr = ev.target.closest('tr[data-d]'); if (!b || !td || !tr) return; td.dataset.e ? interneJourModal(tr.dataset.d, td.dataset.e) : posteModal(tr.dataset.d, td.dataset.p); };
+}
 async function renderAdmin() {
+  if (!S.asub) S.asub = S.planning ? 'plan' : 'reglages';
+  if (S.asub === 'plan' && S.planning) return renderPlanAdmin();
   $('#view').innerHTML = '<div class="spin"></div>';
-  try { S.ov = await api('adminOverview'); } catch (e) { $('#view').innerHTML = `<div class="banner err">${esc(e.message)}</div>`; return; }
-  S.ov.tous = S.ov.internes; S.ov.internes = participants(S.ov.tous); S.comptes = S.ov.tous; S.internes = S.ov.internes;
+  try { poserOv(await api('adminOverview')); } catch (e) { $('#view').innerHTML = `<div class="banner err">${esc(e.message)}</div>`; return; }
+  if (S.tab !== 'admin' || (S.asub === 'plan' && S.planning)) return;
   const ov = S.ov, c = ov.config, days = Engine.listDays(c.debut, c.fin), F = Engine.feries(c);
   S.regles = ov.regles || [];
   const p = S.planning;
   const remplis = ov.internes.filter(i => ov.maj[i.email] || Object.keys(ov.saisies[i.email] || {}).length).length;
   const actives = S.regles.filter(r => r.actif !== false).length;
   $('#view').innerHTML = `
+  ${sousMenuAdmin()}
   <div class="sec-head"><h2>Administration</h2>${DEMO ? '<button class="btn ghost sm" id="reset">Réinitialiser la démo</button>' : ''}</div>
 
   <div class="card hero">
@@ -1649,6 +2063,7 @@ async function renderAdmin() {
       <div class="row" style="flex-wrap:wrap"><button class="btn lg light" id="gen">▶ ${p ? 'Relancer' : 'Lancer le planning'}</button>${p ? '<button class="btn lg ghost-light" id="see">Voir</button>' : ''}${p ? `<button class="btn lg ghost-light" id="pub">${c.publie === 'oui' ? 'Masquer aux internes' : 'Montrer aux internes'}</button>` : ''}</div>
     </div>
     ${ov.internes.filter(i => !i.renfort).length < 3 ? '<div class="hero-alerts"><div class="alert"><b>Équipe</b><span>Il faut au moins 3 inscrits pour couvrir la semaine et toutes les gardes avec le repos de sécurité.</span></div></div>' : ''}
+    ${renfortHTML(p)}
     ${p ? `<div class="hero-alerts">${p.alertes.filter(a => a.type !== 'info').length ? '' : '<span class="chip ok">✓ Toutes les règles sont respectées</span>'}${p.alertes.map(a => `<div class="alert ${a.type === 'info' ? 'info' : ''}"><b style="white-space:nowrap">${a.date ? dlabel(a.date) : 'Période'}</b><span>${esc(a.msg)}</span></div>`).join('')}</div>` : ''}
   </div>
 
@@ -1736,6 +2151,7 @@ async function renderAdmin() {
     </table></div>
   </div>`;
 
+  lierSousMenu(); if (S.yRep) { scrollTo(0, S.yRep); S.yRep = 0; }
   $('#gen').onclick = () => p ? confirmModal('Relancer le calcul ? Les modifications manuelles et les échanges seront écrasés.', () => lancer($('#gen'))) : lancer($('#gen'));
   if ($('#pub')) $('#pub').onclick = () => saveCfg({ publie: c.publie === 'oui' ? 'non' : 'oui' }, true);
   if ($('#see')) $('#see').onclick = () => { S.tab = 'planning'; render(); };
