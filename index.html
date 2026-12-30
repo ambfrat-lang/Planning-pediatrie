@@ -349,6 +349,9 @@ details summary{cursor:pointer;padding:4px 0}
 .pa .c1{width:58px}.pa .c5{width:64px}.pa-n .c5{width:46px}.cpt th:first-child{min-width:112px}.cpt td.hi{background:#fde3e1;color:#b3423c}.cpt td.lo{background:#e1ebf8;color:#2f63b8}.pa-i .st-eviter{color:var(--ink)}.pa td.sel button.li,.pa td.sel button{outline:3px solid var(--ink);outline-offset:-3px}
 @media(max-width:640px){.pa .c1{width:38px}.pa .c5{width:31px}.pa-n .c5{width:24px}.pa-n thead .avatar{width:22px;height:22px;font-size:8px}}
 .legend .pa-l{display:inline-grid;place-items:center;gap:0;flex:none}
+.pa button.li.nr{box-shadow:inset 0 0 0 2px var(--nr),inset 0 0 0 3.5px #fff}.pa td.non button{opacity:.28}
+.pa-aide{background:#e8ebfb;border-radius:10px;padding:8px 10px;margin:0 0 8px}
+.pa-ech{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow);font-size:14px;max-width:560px;margin:0 auto}.pa-ech>div{flex:1;line-height:1.4}.pa-ech span{color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -1109,7 +1112,7 @@ async function actualiser() {
   const b = $('#maj'); if (b) { b.disabled = true; b.classList.add('turn'); }
   try { if (aEnvoyer()) { clearTimeout(saveTimer); await doSave(); } } catch (e) {}
   try { const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) await r.update(); } catch (e) {}
-  location.reload();
+  noter('bouton ↻'); location.reload();
 }
 function installer() {
   if (evtInstall) { evtInstall.prompt(); evtInstall.userChoice.finally(() => { evtInstall = null; }); return; }
@@ -1122,6 +1125,17 @@ function installer() {
 }
 
 /* ---------------- Retour au même endroit après un rechargement, mise à jour sans tout redessiner ---------------- */
+const VERSION_APPLI = 3; // à augmenter avec le numéro de cache de sw.js
+/* Journal des rechargements, gardé sur l'appareil seulement */
+function noter(quoi) { try { const j = JSON.parse(localStorage.getItem(PREF + 'journal') || '[]'); j.unshift([Date.now(), quoi]); localStorage.setItem(PREF + 'journal', JSON.stringify(j.slice(0, 20))); } catch (e) {} }
+function journalHTML() {
+  let j = []; try { j = JSON.parse(localStorage.getItem(PREF + 'journal') || '[]'); } catch (e) {}
+  return `<details class="small muted" style="margin:18px 0 0"><summary>Version ${VERSION_APPLI} · journal des rechargements</summary>${j.map(([t, q]) => `<div>${new Date(t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' })} : ${esc(q)}</div>`).join('')}</details>`;
+}
+(function () {
+  let n = ''; try { n = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
+  noter(document.wasDiscarded ? 'page rouverte (le navigateur l\'avait mise en veille)' : n === 'reload' ? 'page rechargée' : n === 'back_forward' ? 'page rouverte par précédent/suivant' : 'page ouverte');
+})();
 function garderPlace() { if (!S.me) return; try { sessionStorage.setItem(PREF + 'place', JSON.stringify({ qui: S.me.email, tab: S.tab, asub: S.asub || '', y: scrollY, t: Date.now() })); } catch (e) {} }
 window.addEventListener('pagehide', garderPlace);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') garderPlace(); });
@@ -1158,6 +1172,7 @@ function start() {
   showLogin();
 }
 function showLogin(msg) {
+  noter('page de connexion' + (msg ? ' : ' + msg : ''));
   $('#app').innerHTML = `<div class="login"><div class="box">
     <img class="logo" src="icon-192.png" alt="">
     <h1>Pédiatrie<br>fév-avr 2027</h1>
@@ -1180,6 +1195,7 @@ function showLogin(msg) {
   tryInit();
 }
 function showErreur(msg) {
+  noter('erreur : ' + msg);
   $('#app').innerHTML = `<div class="login"><div class="box"><img class="logo" src="icon-192.png" alt=""><h1>Pédiatrie<br>fév-avr 2027</h1>
     <div class="banner err">${esc(msg)}</div><button class="btn lg" id="retry">Réessayer</button></div></div>`;
   $('#retry').onclick = boot;
@@ -1209,7 +1225,7 @@ async function boot() {
 
 /* ---------------- Rendu ---------------- */
 function render() {
-  document.body.classList.remove('pa-on'); fermerPanneaux();
+  document.body.classList.remove('pa-on'); finEch();
   const isAdmin = S.me.role === 'admin';
   if (!S.tab || (S.me.hors && S.tab === 'dispo')) S.tab = isAdmin ? 'admin' : 'dispo';
   if (!isAdmin && S.tab === 'admin') S.tab = 'dispo';
@@ -1425,7 +1441,7 @@ async function doSave() {
 // et on ne redessine que si quelque chose a vraiment changé.
 let vuA = Date.now(), modifs = 0; // modifs : change à chaque modification faite ici, pour ignorer une lecture partie avant
 const empreinte = o => JSON.stringify(o, (k, v) => k === 'alertes' ? undefined : v);
-const occupe = () => aEnvoyer() || saving || envoiJours || joursEnAttente.length || document.querySelector('.modal');
+const occupe = () => aEnvoyer() || saving || envoiJours || joursEnAttente.length || S.paEch || document.querySelector('.modal');
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible' || DEMO || !S.me || !(S.session || S.token) || Date.now() - vuA < 120000) return;
   if (occupe() || (!S.session && jwtExp(S.token) < Date.now() + 30000)) return;
@@ -1436,7 +1452,7 @@ document.addEventListener('visibilitychange', async () => {
     const etat = () => empreinte([S.me, S.config, S.comptes, S.saisies, S.note, S.planning, S.regles, S.equipe, S.echanges, plan && S.ov ? [S.ov.saisies, S.ov.notes] : 0]), avant = etat();
     Object.assign(S, { me: d.me, config: d.config, comptes: d.internes, internes: participants(d.internes), saisies: d.saisies || {}, note: d.note || '', planning: d.planning, regles: d.regles || [], equipe: d.equipe || null, echanges: d.echanges || [] });
     if (ov) poserOv(ov);
-    if (etat() === avant) return;
+    if (etat() === avant) return; noter('nouvelles données affichées');
     if (S.tab !== 'admin') { const y = scrollY; render(); scrollTo(0, y); } else if (S.asub === 'plan') { S.planning ? dessinerPlanAdmin() : render(); }
   } catch (e) {}
 });
@@ -1702,9 +1718,8 @@ async function genererPlanning() {
 const TAGS = { souhait: ['Souhait', 'tg-ok'], dispo: ['Dispo', 'tg-di'], eviter: ['Éviter', 'tg-ev'], pas_garde: ['Pas de garde', 'tg-pg'], indispo: ['Absent', 'tg-ab'] };
 const NOM_POSTE = { GARDE: 'Garde', SALLE: 'Semaine de jour' };
 const estRenfort = e => S.internes.some(i => i.email === e && i.renfort);
-const fermerPanneaux = () => document.querySelectorAll('.modal.panneau').forEach(m => m.remove());
 const sousMenuAdmin = () => S.planning ? `<div class="gv" role="group" aria-label="Partie de l'administration"><button data-as="plan" class="${S.asub === 'plan' ? 'on' : ''}">Planning général</button><button data-as="reglages" class="${S.asub !== 'plan' ? 'on' : ''}">Règles et réglages</button></div>` : '';
-function lierSousMenu() { document.querySelectorAll('[data-as]').forEach(b => b.onclick = () => { S.asub = b.dataset.as; document.body.classList.remove('pa-on'); fermerPanneaux(); renderAdmin(); window.scrollTo(0, 0); }); }
+function lierSousMenu() { document.querySelectorAll('[data-as]').forEach(b => b.onclick = () => { S.asub = b.dataset.as; document.body.classList.remove('pa-on'); finEch(); renderAdmin(); window.scrollTo(0, 0); }); }
 /** Données de l'administrateur : « tous » = tous les comptes, « internes » = ceux qui sont dans le planning. */
 function poserOv(o) { o.tous = o.tous || o.internes; o.internes = participants(o.tous); S.ov = o; S.comptes = o.tous; S.internes = o.internes; S.regles = o.regles || []; return o; }
 const cfgLocale = () => Object.assign({}, S.ov.config, { moteur: S.ov.moteur || {}, notes: S.ov.notes || {}, renforts: S.internes.filter(i => i.renfort).map(i => i.email) });
@@ -1792,6 +1807,13 @@ function nonRespecte(t, e, d) {
   if (l.pasSemaine && dans(y => y.s === e)) return ['so', 'Souhait non respecté : pas de semaine de jour cette semaine-là'];
   if (l.off && dans(y => y.s === e || y.g === e)) return ['so', 'Souhait non respecté : semaine off voulue'];
   return null;
+}
+/** Même chose pour un nom du planning : absence ou « pas de garde » non respectés sur ce poste précis. */
+function nonRespectePoste(t, e, d, poste) {
+  const j = t[d]; if (!e || !j) return null; const x = souhaitDe(e, d);
+  if (x.s === 'indispo' || (x.j && (poste === 'SALLE' || j.we))) return ['abs', 'Absence non respectée'];
+  if (poste === 'GARDE' && x.s === 'pas_garde') return ['pg', '« Pas de garde » non respecté'];
+  return estRenfort(e) && !libreRenfort(e, d) ? ['abs', 'Pas disponible ce jour-là'] : null;
 }
 /* Règles du calcul (gardes maximum, jours interdits, semaines rapprochées, équilibre…) : on compare ses alertes avant et après. */
 const affDe = t => { const a = { gardes: {}, salle: {} }; Object.entries(t).forEach(([d, j]) => { a.gardes[d] = j.g ? [j.g] : []; if (j.s != null) a.salle[d] = j.s; }); return a; };
@@ -1889,9 +1911,9 @@ function regrouper(lot) {
     l[0].salleSemaine = true; l.slice(1).forEach(x => delete x.salle); });
   return out.filter(d => 'salle' in d || 'garde' in d);
 }
-async function enregistrerJour(data) {
+async function enregistrerJour(data, msg) {
   const lot = regrouper([].concat(data)); modifs++;
-  lot.forEach(d => { joursEnAttente.push(d); appliquerJour(S.planning, d); }); S.planning = recalculer(S.planning); rafraichir(); toast('Enregistrement en cours…');
+  lot.forEach(d => { joursEnAttente.push(d); appliquerJour(S.planning, d); }); S.planning = recalculer(S.planning); rafraichir(); toast(msg || 'Enregistrement en cours…');
   if (envoiJours) return;
   envoiJours = true;
   const echecs = []; let dernier = null;
@@ -1912,16 +1934,14 @@ window.addEventListener('beforeunload', e => { if (joursEnAttente.length || envo
 /* --- Enregistrement en un clic, avec retour en arrière --- */
 const pileA = [];
 const valeurs = lot => { const by = {}; S.planning.jours.forEach(j => by[j.date] = j); return lot.map(d => { const o = { date: d.date }; if ('garde' in d) o.garde = by[d.date].garde || ''; if ('salle' in d) o.salle = by[d.date].salle || ''; return o; }); };
-function appliquerChg(chg) {
+function appliquerChg(chg, msg) {
   const m = {}; chg.forEach(x => { const d = m[x.date] = m[x.date] || { date: x.date }; if (x.poste === 'GARDE') d.garde = x.e; else d.salle = x.e; });
-  const lot = Object.values(m), sel = S.paSel; pileA.push({ avant: valeurs(lot), apres: lot });
-  document.querySelectorAll('.modal').forEach(x => x.remove()); S.paVu = lot.map(d => d.date); enregistrerJour(lot);
-  if (grandEcran() && sel) rouvrir(sel);
+  const lot = Object.values(m); pileA.push({ avant: valeurs(lot), apres: lot });
+  finEch(); document.querySelectorAll('.modal').forEach(x => x.remove()); S.paVu = lot.map(d => d.date); enregistrerJour(lot, msg);
 }
-const rouvrir = sel => S.internes.some(i => i.email === sel[1]) ? interneJourModal(sel[0], sel[1]) : posteModal(sel[0], sel[1]);
 function annulerDernier() {
   const x = pileA[pileA.length - 1]; if (!x) return;
-  const go = () => { pileA.pop(); const sel = document.querySelector('.modal.panneau') ? S.paSel : null; document.querySelectorAll('.modal').forEach(m => m.remove()); S.paVu = x.avant.map(d => d.date); enregistrerJour(x.avant); if (grandEcran() && sel) rouvrir(sel); };
+  const go = () => { pileA.pop(); finEch(); document.querySelectorAll('.modal').forEach(m => m.remove()); S.paVu = x.avant.map(d => d.date); enregistrerJour(x.avant); };
   JSON.stringify(valeurs(x.apres)) === JSON.stringify(x.apres.map(d => { const o = { date: d.date }; if ('garde' in d) o.garde = d.garde; if ('salle' in d) o.salle = d.salle; return o; })) ? go()
     : confirmModal('Ces jours ont changé depuis cette modification (échange entre internes ou autre administrateur). Remettre quand même ce qu\'il y avait avant ?', go);
 }
@@ -1930,26 +1950,66 @@ function annulerDernier() {
 const grandEcran = () => matchMedia('(min-width:1100px)').matches;
 function panneau(m, date, col) {
   m.classList.add('panneau'); S.paSel = [date, col]; marquerSel();
-  m.addEventListener('click', e => { if (e.target.closest('[data-close]') || !m.isConnected) { S.paSel = null; marquerSel(); } });
+  m.addEventListener('click', e => { if (e.target.closest('[data-close]') && grandEcran()) finEch(); });
 }
-function marquerSel() { document.querySelectorAll('.pa .sel').forEach(x => x.classList.remove('sel')); if (!S.paSel || !document.querySelector('.modal.panneau')) return; const tr = document.querySelector(`.pa tr[data-d="${S.paSel[0]}"]`), td = tr && [...tr.children].find(x => (x.dataset.p || x.dataset.e) === S.paSel[1]); if (td) td.classList.add('sel'); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { const l = [...document.querySelectorAll('.modal')].pop(); if (l) { l.remove(); marquerSel(); } } });
+/* --- Échange en deux clics : un nom, puis le nom avec qui échanger (même colonne) --- */
+function finEch() { S.paEch = null; S.paSel = null; document.querySelectorAll('.modal.panneau,.pa-ech').forEach(x => x.remove()); marquerSel(); }
+function marquerSel() {
+  document.querySelectorAll('.pa .sel').forEach(x => x.classList.remove('sel')); document.querySelectorAll('.pa .non').forEach(x => x.classList.remove('non'));
+  const E = S.paEch, q = E ? [E.date, E.poste] : document.querySelector('.modal.panneau') ? S.paSel : null; if (!q) return;
+  const tr = document.querySelector(`.pa tr[data-d="${q[0]}"]`), td = tr && [...tr.children].find(x => (x.dataset.p || x.dataset.e) === q[1]); if (td) td.classList.add('sel');
+  if (E) { const t = etatPlan(), av0 = etatAvant(t), vu = {}; document.querySelectorAll(`.pa td[data-p="${E.poste}"]`).forEach(c => { if (c === td || !c.firstElementChild) return; const d = c.parentNode.dataset.d, k = E.poste === 'SALLE' && E.entier ? Engine.lundi(d) + t[d].s : d, x = vu[k] = vu[k] || propEch(E, d, t, av0); if (x.err || x.dur.length) c.classList.add('non'); }); }
+}
+/** Ce qui change quand A (bloc U) et l'interne du bloc V échangent. Avec les gardes : tout ce qu'ils font pendant ces deux semaines. */
+function chgEchange(U, V, gardes) {
+  const a = U.e, b = V.e, by = {};
+  if (!gardes || !U.sem || !V.sem) return U.items.map(x => ({ date: x.date, poste: x.poste, e: b })).concat(V.items.map(x => ({ date: x.date, poste: x.poste, e: a })));
+  const c = []; S.planning.jours.forEach(j => by[j.date] = j);
+  [U.lundi, V.lundi].forEach(l => [0, 1, 2, 3, 4, 5, 6].forEach(k => { const x = by[Engine.addDays(l, k)]; if (!x) return; if (x.garde === a || x.garde === b) c.push({ date: x.date, poste: 'GARDE', e: x.garde === a ? b : a }); if (x.salle && (x.salle === a || x.salle === b)) c.push({ date: x.date, poste: 'SALLE', e: x.salle === a ? b : a }); }));
+  return c;
+}
+/** Échange entre le poste choisi E et le même poste le jour « date » : { err } ou { chg, dur, mou, U, V }. */
+function propEch(E, date, t, av0) {
+  const B = blocsDe(E.poste, E.entier), f = d => B.find(b => b.items.some(x => x.date === d)), U = f(E.date), V = f(date);
+  if (!U || !V) return { err: 'Pas de poste à échanger ce jour-là.' };
+  if (U === V) return { err: 'C\'est la même semaine de jour.' };
+  if (!V.e) return { err: `Il n'y a personne ce jour-là : ${nomDe(U.e)} laisserait son poste vide. Pour pourvoir ce poste, touche-le sans sélection.` };
+  if (U.e === V.e) return { err: `C'est déjà ${nomDe(U.e)} sur les deux.` };
+  if (U.sem && U.lundi === V.lundi) return { err: 'Ces deux internes se partagent déjà cette semaine. Décoche « Toute la semaine » pour échanger un seul jour.' };
+  t = t || etatPlan(); const chg = chgEchange(U, V, E.gardes);
+  return Object.assign({ chg, U, V }, effet(t, chg, [U.e, V.e], av0 || etatAvant(t)));
+}
+function clicNom(date, poste) {
+  const j = S.planning.jours.find(x => x.date === date), E = S.paEch, qui = poste === 'GARDE' ? j.garde : j.salle;
+  if (E && E.poste === poste) {
+    if (E.date === date) return finEch();
+    const x = propEch(E, date), txt = x.err ? '' : `${nomDe(x.U.e)} (${dateBloc(x.U)}) ⇄ ${nomDe(x.V.e)} (${dateBloc(x.V)})`;
+    if (!x.err && !x.dur.length) return appliquerChg(x.chg, 'Échangé : ' + txt + (x.mou.length ? '. À noter : ' + x.mou.join(' ; ') : ''));
+    return void modal(`<h2 style="font-size:20px;color:#b3261e">${x.err ? 'Échange impossible' : 'Conflit : échange non fait'}</h2>${txt ? `<p><b>${esc(txt)}</b></p>` : ''}${(x.err ? [x.err] : x.dur).map(m => `<p class="small" style="margin:4px 0">✕ ${esc(m)}</p>`).join('')}
+      <div class="row" style="justify-content:flex-end;flex-wrap:wrap;margin-top:14px">${x.err ? '' : '<button class="btn ghost" id="ef">Faire quand même</button>'}<button class="btn" data-close>Choisir un autre nom</button></div>`, m => { if ($('#ef', m)) $('#ef', m).onclick = () => appliquerChg(x.chg, 'Échangé : ' + txt); });
+  }
+  finEch(); if (!qui) return posteModal(date, poste);
+  S.paEch = { date, poste, entier: true, gardes: false };
+  if (grandEcran()) return posteModal(date, poste);
+  const b = document.createElement('div'), U = blocsDe(poste, true).find(b => b.items.some(x => x.date === date)); b.className = 'pa-ech';
+  b.innerHTML = `<div><b>${esc(nomDe(qui))}</b> · ${NOM_POSTE[poste]} · ${esc(dateBloc(U))}<br><span>Touche le nom avec qui échanger</span></div><button class="btn soft sm" id="eo">Options</button><button class="x" id="ex" aria-label="Annuler la sélection">✕</button>`;
+  document.body.appendChild(b); $('#ex', b).onclick = finEch; $('#eo', b).onclick = () => posteModal(date, poste); marquerSel();
+}
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const l = [...document.querySelectorAll('.modal')].pop(); if (l && !(l.classList.contains('panneau') && grandEcran())) l.remove(); else if (S.paEch || S.paSel) finEch(); });
 const listeEffet = f => f.dur.map(m => `<div class="pe-d">✕ ${esc(m)}</div>`).join('') + f.mou.map(m => `<div class="pe-m">! ${esc(m)}</div>`).join('');
 const siConflit = (f, chg) => f.dur.length ? confirmModal(`Attention : ${f.dur.join(' ; ')}. Le faire quand même ?`, () => appliquerChg(chg)) : appliquerChg(chg);
 
 /* --- Fenêtre d'un poste : échanger ou remplacer --- */
 function posteModal(date, poste, o) {
-  o = Object.assign({ mode: 'echanger', entier: true, gardes: false, q: '' }, o);
+  const E = S.paEch && S.paEch.date === date && S.paEch.poste === poste ? S.paEch : null;
+  o = Object.assign({ mode: 'echanger', entier: !E || E.entier, gardes: !!E && E.gardes, q: '' }, o); if (E) Object.assign(E, { entier: o.entier, gardes: o.gardes });
   const J = S.planning.jours, by = {}; J.forEach(j => by[j.date] = j); S.byDatePA = by; const j = by[date]; if (!j || (poste === 'SALLE' && j.salle == null)) return;
   const blocs = blocsDe(poste, o.entier), U = blocs.find(b => b.items.some(x => x.date === date)), A = U.e, t = etatPlan(), D = decompte(S.planning), av0 = etatAvant(t);
   const mode = A ? o.mode : 'remplacer', salle = poste === 'SALLE';
   const av = e => `<span class="avatar" style="width:24px;height:24px;font-size:10px;background:${esc(couleurDe(e))}">${esc(initials(nomDe(e)))}</span>`;
-  // avec les gardes : les deux internes échangent tout ce qu'ils font pendant ces deux semaines
-  const croiser = (a, b, V) => { const c = []; [U.lundi, V.lundi].forEach(l => [0, 1, 2, 3, 4, 5, 6].forEach(k => { const x = by[Engine.addDays(l, k)]; if (!x) return; if (x.garde === a || x.garde === b) c.push({ date: x.date, poste: 'GARDE', e: x.garde === a ? b : a }); if (x.salle && (x.salle === a || x.salle === b)) c.push({ date: x.date, poste: 'SALLE', e: x.salle === a ? b : a }); })); return c; };
   const type = b => by[b.items[0].date].type === 'nuit' ? 'n' : '24';
   const props = mode !== 'echanger' ? [] : blocs.filter(V => V.e && V.e !== A && !(U.sem && V.lundi === U.lundi)).map(V => {
-    const chg = salle && o.entier && o.gardes ? croiser(A, V.e, V) : U.items.map(x => ({ date: x.date, poste, e: V.e })).concat(V.items.map(x => ({ date: x.date, poste, e: A })));
-    const f = effet(t, chg, [A, V.e], av0), so = (e, b) => salle ? 0 : b.items.filter(x => souhaitDe(e, x.date).s === 'souhait').length, meme = salle || type(U) === type(V), ecart = Math.abs(Date.parse(V.items[0].date) - Date.parse(U.items[0].date)) / 864e5;
+    const chg = chgEchange(U, V, o.gardes), f = effet(t, chg, [A, V.e], av0), so = (e, b) => salle ? 0 : b.items.filter(x => souhaitDe(e, x.date).s === 'souhait').length, meme = salle || type(U) === type(V), ecart = Math.abs(Date.parse(V.items[0].date) - Date.parse(U.items[0].date)) / 864e5;
     return { V, chg, f, meme, note: f.dur.length * 100 + f.mou.length * 8 - (so(V.e, U) + so(A, V)) * 6 + (meme ? 0 : 25) + ecart / 7 };
   }).sort((a, b) => a.note - b.note);
   const ligneE = x => `<div class="pe ${x.f.dur.length ? 'ko' : ''}" data-q="${esc(x.V.e)}"><div class="pe-t">${av(x.V.e)}<b>${esc(nomDe(x.V.e))}</b><span>${esc(dateBloc(x.V))}</span>${x.meme ? '' : `<span class="tgs tg-ev">${type(x.V) === '24' ? '24 h' : 'nuit'}</span>`}</div>
@@ -1966,7 +2026,7 @@ function posteModal(date, poste, o) {
     ${A ? `<div class="gv"><button data-m="echanger" class="${mode === 'echanger' ? 'on' : ''}">Échanger</button><button data-m="remplacer" class="${mode !== 'echanger' ? 'on' : ''}">Remplacer</button></div>` : ''}
     ${salle ? `<label class="row small pm-e"><input type="checkbox" id="pent" ${o.entier ? 'checked' : ''}> Toute la semaine</label>` : ''}
     ${salle && o.entier && mode === 'echanger' ? `<label class="row small pm-e"><input type="checkbox" id="pgar" ${o.gardes ? 'checked' : ''}> Échanger aussi leurs gardes de ces deux semaines</label>` : ''}
-    ${mode === 'echanger' ? `<div class="pf"><button data-pf="">Tous</button>${S.internes.filter(i => i.email !== A).map(i => `<button data-pf="${esc(i.email)}">${esc(i.nom)}</button>`).join('')}</div>
+    ${mode === 'echanger' && E && grandEcran() ? '<p class="small pa-aide">Clique dans le planning sur le nom avec qui échanger, ou choisis ci-dessous.</p>' : ''}${mode === 'echanger' ? `<div class="pf"><button data-pf="">Tous</button>${S.internes.filter(i => i.email !== A).map(i => `<button data-pf="${esc(i.email)}">${esc(i.nom)}</button>`).join('')}</div>
       <div id="pl-ok">${ok.map(ligneE).join('') || `<p class="small" style="margin:4px 0"><b>Aucun échange sans conflit.</b>${salle && o.entier && !o.gardes ? ' Essaie en échangeant aussi leurs gardes : <button class="btn soft sm" id="pgar2">Avec les gardes</button>' : ''}</p><ul class="small muted" style="margin:4px 0 8px;padding-left:18px">${S.internes.filter(i => i.email !== A).map(i => { const f = mettre(i.email).dur; return `<li>${f.length ? esc(f[0]) : `<b>${esc(i.nom)}</b> : peut prendre ce poste, mais aucun de ses jours ne convient en retour`}</li>`; }).join('')}</ul>`}</div>
       ${ko.length ? `<details id="pl-ko"><summary class="small muted">Voir les ${ko.length} échanges avec conflit</summary>${ko.map(ligneE).join('')}</details>` : ''}`
       : `${remplace}${A ? '<button class="btn ghost" style="width:100%;margin-top:10px" data-r="">Retirer, laisser vide</button>' : ''}`}`, m => {
@@ -1989,7 +2049,7 @@ function interneJourModal(date, e) {
   modal(`<div class="pm-h"><div><small class="muted">${esc(cap(dlabel(date, true)))}</small><h2 style="font-size:22px">${esc(nomDe(e))}</h2></div>${rf ? tag(libreRenfort(e, date) ? 'souhait' : 'indispo', e) : tag(x.s, e)}<button class="x" data-close aria-label="Fermer">✕</button></div>${com ? `<p class="small">« ${esc(com)} »${Engine.expliquer(com) ? `<br><span class="muted">Compris : ${esc(Engine.expliquer(com))}</span>` : ''}</p>` : ''}${nr ? `<p class="small nrt nr-${nr[0]}">${esc(nr[1])}</p>` : ''}${so.repos ? `<p class="small pe-d">${esc(so.dur.filter(m => /affilée|repos/.test(m)).join(' ; '))}</p>` : ''}
     ${L.map(({ p, q, f }, k) => { const ici = q === e; return `<div class="pe ${f.dur.length ? 'ko' : ''}"><div class="pe-t"><b>${p === 'SALLE' ? 'Journée' : 'Garde'}</b><span>${q ? esc(nomDe(q)) : 'personne'}</span></div><div class="pe-s">${listeEffet(f)}</div>
       <button class="btn ${ici ? 'soft' : f.dur.length ? 'ghost' : 'accent'} sm" data-l="${k}">${ici ? 'Échanger' : 'Mettre'}</button></div>`; }).join('')}`, m => {
-    panneau(m, date, e); m.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const x = L[+b.dataset.l]; x.q === e ? posteModal(date, x.p) : siConflit(x.f, x.chg); }); });
+    panneau(m, date, e); m.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const x = L[+b.dataset.l]; if (x.q === e) { finEch(); if (grandEcran()) S.paEch = { date, poste: x.p, entier: true, gardes: false }; posteModal(date, x.p); } else siConflit(x.f, x.chg); }); });
 }
 
 /* --- La page --- */
@@ -2008,34 +2068,34 @@ async function renderPlanAdmin() {
 function dessinerPlanAdmin() {
   const p = S.planning, v = $('#view'), y = scrollY, F = fer(), t = etatPlan(), D = decompte(p), I = S.internes, foc = I.some(i => i.email === S.paFoc) ? S.paFoc : '';
   if (!p || !v || !S.ov) return;
-  const nom = e => `<button class="li ${foc && foc !== e ? 'flou' : ''}" style="--c:${esc(couleurDe(e))}">${esc(nomDe(e))}</button>`, vide = '<button class="li lx">Vide</button>';
+  const nom = (e, d, k) => { const nr = nonRespectePoste(t, e, d, k); return `<button class="li ${nr ? 'nr nr-' + nr[0] : ''} ${foc && foc !== e ? 'flou' : ''}" ${nr ? `title="${esc(nr[1])}"` : ''} style="--c:${esc(couleurDe(e))}">${esc(nomDe(e))}</button>`; }, vide = '<button class="li lx">Vide</button>';
   const plus = S.paPlus, lignes = plus ? LIGNES_C : LIGNES_C.slice(0, 4), aVoir = p.alertes.filter(a => a.type !== 'info');
   let mois = '';
   const rows = p.jours.map(j => {
     const d = j.date, w = Engine.dow(d), fe = F.includes(d), m = d.slice(0, 7), sep = m !== mois ? `<tr class="lm" id="pa-${m}"><td colspan="${3 + I.length}">${cap(MOIS_L[+m.slice(5) - 1])}</td></tr>` : ''; mois = m;
     return `${sep}<tr class="${fe ? 'fe' : j.we ? 'we' : ''} ${w === 1 ? 'l1' : ''} ${(S.paVu || []).includes(d) ? 'vu' : ''}" data-d="${d}"><td class="pa-j">${JOURS[w].slice(0, 2)} <b>${+d.slice(8)}</b></td>
-      <td data-p="SALLE">${j.salle != null ? (j.salle ? nom(j.salle) : vide) : ''}</td><td data-p="GARDE">${j.garde ? nom(j.garde) : vide}</td>
+      <td data-p="SALLE">${j.salle != null ? (j.salle ? nom(j.salle, d, 'SALLE') : vide) : ''}</td><td data-p="GARDE">${j.garde ? nom(j.garde, d, 'GARDE') : vide}</td>
       ${I.map(i => { const e = i.email, x = souhaitDe(e, d), c = brutDe(e, d).c, s = i.renfort ? (libreRenfort(e, d) ? 'souhait' : ['indispo', 'pas_garde'].includes(x.s) ? x.s : 'dispo') : x.s, q = soucis(t, e, d), nr = nonRespecte(t, e, d), a = (j.garde === e ? 'G' : '') + (j.salle === e ? 'J' : '') || ((t[Engine.addDays(d, -1)] || {}).g === e ? 'r' : '');
         const lib = i.renfort ? (s === 'souhait' ? 'Disponible' : 'Pas disponible') : STATUTS[s].label;
         return `<td class="pa-i" data-e="${esc(e)}"><button class="st-${s} ${q.repos ? 'pb' : nr ? 'nr nr-' + nr[0] : ''} ${foc && foc !== e ? 'flou' : ''}" title="${esc(i.nom)} : ${esc(lib)}${c ? ' · ' + esc(c) : ''}${nr ? ' · ' + esc(nr[1]) : ''}${q.repos ? ' · ' + esc(q.dur.join(', ')) : ''}">${a || STATUTS[s].icon || ''}${c ? '<i></i>' : ''}</button></td>`; }).join('')}</tr>`; }).join('');
   document.body.classList.add('pa-on');
   const html = `${sousMenuAdmin()}
-  <aside class="pa-side"><b>Échanger ou remplacer</b><p>Clique sur un nom ou une case du planning : les choix s'affichent ici, et tu gardes le planning sous les yeux.</p></aside>
+  <aside class="pa-side"><b>Échanger ou remplacer</b><p>Clique sur un nom, puis sur le nom avec qui l'échanger dans la même colonne.</p><p>Les autres choix s'affichent ici dès le premier clic.</p></aside>
   <div class="pa-bar"><div class="row" style="gap:6px;flex-wrap:wrap">${[...new Set(p.jours.map(j => j.date.slice(0, 7)))].map(m => `<button class="btn soft sm" data-mo="${m}">${cap(MOIS_L[+m.slice(5) - 1])}</button>`).join('')}<button class="btn ghost sm" id="pa-u" ${pileA.length ? '' : 'disabled'}>↶ Annuler${pileA.length > 1 ? ` (${pileA.length})` : ''}</button></div>
     ${renfortHTML(p)}
     ${aVoir.length ? `<details class="banner warn" style="margin:10px 0 0"><summary>${aVoir.length} point(s) à vérifier</summary>${aVoir.map(a => `<div class="small">${a.date ? dlabel(a.date) + ' : ' : ''}${esc(a.msg)}</div>`).join('')}</details>` : '<div class="banner" style="margin:10px 0 0;background:#dff0e6;color:#1d4d33">✓ Toutes les règles sont respectées</div>'}
     <div class="legend" style="margin:10px 0">${Object.entries(STATUTS).filter(([k]) => k !== 'dispo').map(([k, x]) => `<span><span class="pa-l st-${k}">${x.icon}</span>${x.short}</span>`).join('')}<span><b>G</b> garde · <b>J</b> journée · <b>r</b> repos · <b>●</b> commentaire</span></div><div class="legend" style="margin:0 0 10px"><b>Non respecté :</b><span><span class="pa-l nr nr-so"></span>souhait</span><span><span class="pa-l nr nr-pg"></span>pas de garde</span><span><span class="pa-l nr nr-abs"></span>absence</span><span><span class="pa-l pb"></span>repos de garde</span></div>
-    <p class="small muted" style="margin:0 0 8px">Touche un nom pour l'échanger ou le remplacer, une case pour voir ou placer cet interne, une initiale pour ne voir que lui.</p></div>
+    <p class="small muted" style="margin:0 0 8px">Pour échanger : touche un nom, puis le nom avec qui échanger dans la même colonne (en clair : conflit). Une case de droite pour voir ou placer cet interne, une initiale pour ne voir que lui.</p></div>
   <table class="pa ${I.length > 6 ? 'pa-n' : ''}"><colgroup><col class="c1"><col><col>${I.map(() => '<col class="c5">').join('')}</colgroup><thead>
     <tr><th colspan="3" class="pa-c"><button id="pa-p">${plus ? 'Moins de compteurs' : 'Plus de compteurs'}</button></th>${I.map(i => `<th><button class="avatar ${foc === i.email ? 'foc' : ''}" data-fo="${esc(i.email)}" style="background:${esc(i.couleur)}" aria-label="Ne voir que ${esc(i.nom)}" title="${esc(i.nom)}">${esc(i.nom.slice(0, 3))}</button></th>`).join('')}</tr>
     ${lignes.map(([k, l]) => `<tr><th colspan="3" class="pa-c">${l}</th>${ligneCompteur(D, k)}</tr>`).join('')}
-    <tr class="pa-h"><th>Date</th><th>Semaine</th><th>Garde</th><th colspan="${I.length}">Souhaits et absences</th></tr></thead><tbody>${rows}</tbody></table>`;
+    <tr class="pa-h"><th>Date</th><th>Semaine</th><th>Garde</th><th colspan="${I.length}">Souhaits et absences</th></tr></thead><tbody>${rows}</tbody></table>${journalHTML()}`;
   if (v.querySelector('.pa')) { const n = v.cloneNode(false); n.innerHTML = html; fusion(v, n); } else v.innerHTML = html;
   scrollTo(0, S.yRep || y); S.yRep = 0; if ($('.top')) document.documentElement.style.setProperty('--toph', $('.top').offsetHeight + 'px'); marquerSel();
   lierSousMenu(); $('#pa-u').onclick = annulerDernier; $('#pa-p').onclick = () => { S.paPlus = !S.paPlus; dessinerPlanAdmin(); };
   document.querySelectorAll('[data-fo]').forEach(b => b.onclick = () => { S.paFoc = S.paFoc === b.dataset.fo ? '' : b.dataset.fo; dessinerPlanAdmin(); });
   document.querySelectorAll('[data-mo]').forEach(b => b.onclick = () => { const h = $('.pa thead').offsetHeight + $('.top').offsetHeight; scrollTo({ top: $('#pa-' + b.dataset.mo).getBoundingClientRect().top + scrollY - h, behavior: 'smooth' }); });
-  $('.pa tbody').onclick = ev => { const b = ev.target.closest('button'), td = ev.target.closest('td'), tr = ev.target.closest('tr[data-d]'); if (!b || !td || !tr) return; td.dataset.e ? interneJourModal(tr.dataset.d, td.dataset.e) : posteModal(tr.dataset.d, td.dataset.p); };
+  $('.pa tbody').onclick = ev => { const b = ev.target.closest('button'), td = ev.target.closest('td'), tr = ev.target.closest('tr[data-d]'); if (!b || !td || !tr) return; if (td.dataset.e) { finEch(); interneJourModal(tr.dataset.d, td.dataset.e); } else clicNom(tr.dataset.d, td.dataset.p); };
 }
 async function renderAdmin() {
   if (!S.asub) S.asub = S.planning ? 'plan' : 'reglages';
@@ -2149,7 +2209,8 @@ async function renderAdmin() {
     ${days.map(d => `<tr class="${Engine.isWE(d, F) ? 'we' : ''}"><td class="d">${dlabel(d)}</td>${ov.internes.map(i => { const v = (ov.saisies[i.email] || {})[d]; const s = v ? v.s : 'dispo';
       return `<td class="c" style="background:${STATUTS[s].color}" title="${esc(i.nom)} — ${STATUTS[s].label}${v && v.c ? ' : ' + esc(v.c) : ''}">${STATUTS[s].icon}${v && v.c ? '•' : ''}</td>`; }).join('')}</tr>`).join('')}
     </table></div>
-  </div>`;
+  </div>
+  ${journalHTML()}`;
 
   lierSousMenu(); if (S.yRep) { scrollTo(0, S.yRep); S.yRep = 0; }
   $('#gen').onclick = () => p ? confirmModal('Relancer le calcul ? Les modifications manuelles et les échanges seront écrasés.', () => lancer($('#gen'))) : lancer($('#gen'));
